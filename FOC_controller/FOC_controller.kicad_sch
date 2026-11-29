@@ -1,7 +1,7 @@
 (kicad_sch
-	(version 20250114)
+	(version 20260306)
 	(generator "eeschema")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(uuid "eb39bb60-e016-4310-b4a2-3b3ed9adc75b")
 	(paper "A4")
 	(lib_symbols)
@@ -434,11 +434,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "076e6274-d47c-488e-8cd8-20f0b6c17675")
 		(property "Sheetname" "3-Phase Inverter"
 			(at 182.88 60.2484 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -448,6 +450,8 @@
 		)
 		(property "Sheetfile" "3_phase_inverter.kicad_sch"
 			(at 182.88 130.1246 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -676,21 +680,25 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "2a74ef4e-9b5a-4589-b5e9-440f07c05f0f")
 		(property "Sheetname" "Motor driver"
 			(at 146.05 61.5184 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left bottom)
-				(hide yes)
 			)
 		)
 		(property "Sheetfile" "Motor_driver.kicad_sch"
 			(at 146.05 102.1846 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -969,11 +977,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "3d61785a-2327-4320-be99-c1155766be3c")
 		(property "Sheetname" "CAN + Magnetic Encoder"
 			(at 59.69 83.1084 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -983,6 +993,8 @@
 		)
 		(property "Sheetfile" "CAN_Magentic_Encoder.kicad_sch"
 			(at 59.69 105.9946 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1071,11 +1083,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "eb65c562-cf2b-4665-b7fd-648ee7421ca1")
 		(property "Sheetname" "Power"
 			(at 101.6 45.0084 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1085,6 +1099,8 @@
 		)
 		(property "Sheetfile" "Power.kicad_sch"
 			(at 101.6 53.9246 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1123,11 +1139,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "ed42fbd5-8438-4f21-b426-dd63e8ded1d7")
 		(property "Sheetname" "MCU"
 			(at 101.6 61.5184 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1137,6 +1155,8 @@
 		)
 		(property "Sheetfile" "mcu.kicad_sch"
 			(at 101.6 130.1246 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
