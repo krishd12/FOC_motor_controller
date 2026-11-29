@@ -838,16 +838,6 @@
 				(justify left)
 			)
 		)
-		(pin "DRV_ENABLE_ISO" input
-			(at 146.05 67.31 180)
-			(uuid "eda75c0b-6031-42ad-98a8-afbf6f5a9408")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "DRV_FAULT_ISO" output
 			(at 146.05 69.85 180)
 			(uuid "428afef3-9231-448c-94a8-3e8f24108251")
@@ -941,6 +931,16 @@
 		(pin "INLC_ISO" input
 			(at 146.05 99.06 180)
 			(uuid "0e3dc317-72c6-4b56-8dd1-9ec03d941114")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DRV_EN_ISO" input
+			(at 146.05 67.31 180)
+			(uuid "08dd9d1f-3252-4a37-8261-a28254b8415b")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1284,16 +1284,6 @@
 				(justify right)
 			)
 		)
-		(pin "DRV_ENABLE_ISO" output
-			(at 139.7 67.31 0)
-			(uuid "57014fb9-edd9-4657-a3b7-9277999752f8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "DRV_FAULT_ISO" output
 			(at 139.7 69.85 0)
 			(uuid "3857b6f9-b3cd-4df9-89ab-9a0a52a0d9c1")
@@ -1387,6 +1377,16 @@
 		(pin "INLC_ISO" output
 			(at 139.7 99.06 0)
 			(uuid "1d43b518-651d-4b00-94c5-7510c1eaa19b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DRV_EN_ISO" output
+			(at 139.7 67.31 0)
+			(uuid "f803f564-416b-41e9-9920-8dae1666df93")
 			(effects
 				(font
 					(size 1.27 1.27)

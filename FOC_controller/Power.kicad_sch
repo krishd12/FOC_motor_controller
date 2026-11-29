@@ -3246,7 +3246,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+48V_FUSED"
+		(property "Value" "+36V_FUSED"
 			(at 144.78 57.912 0)
 			(effects
 				(font
@@ -3776,7 +3776,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+48V"
+		(property "Value" "+36V"
 			(at 154.94 30.226 0)
 			(effects
 				(font
@@ -4186,7 +4186,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+48V"
+		(property "Value" "+36V"
 			(at 133.35 31.496 0)
 			(effects
 				(font
@@ -5315,7 +5315,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+48V_FUSED"
+		(property "Value" "+36V_FUSED"
 			(at 154.94 50.038 0)
 			(effects
 				(font
