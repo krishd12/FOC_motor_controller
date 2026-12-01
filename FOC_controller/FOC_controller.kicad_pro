@@ -40,8 +40,8 @@
         "other_text_upright": false,
         "pads": {
           "drill": 0.0,
-          "height": 0.93,
-          "width": 0.93
+          "height": 3.81,
+          "width": 3.91
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -686,7 +686,7 @@
         "uuid": "eb39bb60-e016-4310-b4a2-3b3ed9adc75b"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR64-65,R28,J8-11",
     "variants": []
   },
   "sheets": [

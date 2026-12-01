@@ -1,7 +1,7 @@
 {
   "board": {
-    "active_layer": 4,
-    "active_layer_preset": "",
+    "active_layer": 2,
+    "active_layer_preset": "Less clutter all",
     "auto_track_width": true,
     "hidden_netclasses": [],
     "hidden_nets": [],
@@ -21,7 +21,7 @@
       "footprints": true,
       "graphics": true,
       "keepouts": true,
-      "lockedItems": false,
+      "lockedItems": true,
       "otherItems": true,
       "pads": true,
       "text": true,
@@ -51,7 +51,7 @@
       "conflict_shadows",
       "shapes"
     ],
-    "visible_layers": "ffffffff_ffffffff_ffffffff_ffffffab",
+    "visible_layers": "ffffffff_ffffffff_fffffff5_f7ffffff",
     "zone_display_mode": 0
   },
   "git": {
@@ -102,6 +102,8 @@
       136,
       136,
       98,
+      136,
+      136,
       136,
       136
     ],
