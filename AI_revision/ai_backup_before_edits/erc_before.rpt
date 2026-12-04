@@ -1,0 +1,78 @@
+ERC report (2026-12-03T23:41:33, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[lib_symbol_mismatch]: Symbol 'Thermistor_NTC' doesn't match copy in library 'Device'
+    ; warning
+    @(81.28 mm, 110.49 mm): Symbol TH1 [Thermistor_NTC]
+[lib_symbol_mismatch]: Symbol 'SIR182DP-T1-RE3' doesn't match copy in library 'SIR182DP-T1-RE3'
+    ; warning
+    @(130.81 mm, 34.29 mm): Symbol Q7 [SIR182DP-T1-RE3]
+[lib_symbol_mismatch]: Symbol 'SIR182DP-T1-RE3' doesn't match copy in library 'SIR182DP-T1-RE3'
+    ; warning
+    @(130.81 mm, 52.07 mm): Symbol Q8 [SIR182DP-T1-RE3]
+[lib_symbol_mismatch]: Symbol 'SIR182DP-T1-RE3' doesn't match copy in library 'SIR182DP-T1-RE3'
+    ; warning
+    @(168.91 mm, 34.29 mm): Symbol Q9 [SIR182DP-T1-RE3]
+[lib_symbol_mismatch]: Symbol 'SIR182DP-T1-RE3' doesn't match copy in library 'SIR182DP-T1-RE3'
+    ; warning
+    @(168.91 mm, 52.07 mm): Symbol Q10 [SIR182DP-T1-RE3]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(171.45 mm, 44.30 mm): Vertical Wire, length 0.149 mm
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(171.45 mm, 44.30 mm): Symbol J8 Pin 1 [Pin_1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(171.45 mm, 39.37 mm): Vertical Wire, length 4.931 mm
+[lib_symbol_mismatch]: Symbol 'SIR182DP-T1-RE3' doesn't match copy in library 'SIR182DP-T1-RE3'
+    ; warning
+    @(207.01 mm, 34.29 mm): Symbol Q11 [SIR182DP-T1-RE3]
+[lib_symbol_mismatch]: Symbol 'SIR182DP-T1-RE3' doesn't match copy in library 'SIR182DP-T1-RE3'
+    ; warning
+    @(207.01 mm, 52.07 mm): Symbol Q12 [SIR182DP-T1-RE3]
+
+***** Sheet /Motor driver/
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error (excluded)
+    @(57.15 mm, 36.83 mm): Symbol #PWR017 Pin 1 [Power input, Line]
+
+***** Sheet /MCU/
+
+***** Sheet /Power/
+[multiple_net_names]: Both +36V_FUSED and VM are attached to the same items; +36V_FUSED will be used in the netlist
+    ; warning
+    @(154.94 mm, 45.72 mm): Symbol #PWR011 Pin 1 [Power input, Line]
+    @(144.78 mm, 85.09 mm): Hierarchical Label 'VM'
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error (excluded)
+    @(137.16 mm, 41.91 mm): Symbol #PWR04 Pin 1 [Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error (excluded)
+    @(154.94 mm, 45.72 mm): Symbol #PWR011 Pin 1 [Power input, Line]
+
+***** Sheet /CAN + Magnetic Encoder/
+
+***** Sheet /3-Phase Inverter/
+[multiple_net_names]: Both GNDPWR and HGND are attached to the same items; GNDPWR will be used in the netlist
+    ; warning
+    @(99.06 mm, 76.20 mm): Symbol #PWR01 Pin 1 [Power input, Line]
+    @(129.54 mm, 113.03 mm): Label 'HGND'
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error (excluded)
+    @(99.06 mm, 76.20 mm): Symbol #PWR01 Pin 1 [Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error (excluded)
+    @(160.02 mm, 111.76 mm): Symbol U3 Pin 3 [HLDO_IN, Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error (excluded)
+    @(160.02 mm, 116.84 mm): Symbol U3 Pin 2 [DCDC_HGND, Power input, Line]
+
+ ** ERC messages: 18  Errors 6  Warnings 12
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
