@@ -79,26 +79,6 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 
 ---
 
-## MCU pin plan (`FOC_firmware/FOC_Driver/FOC_Driver.ioc`)
-
-| Peripheral | Pins | Use |
-|---|---|---|
-| TIM8 CH1–3 / CH1N–3N | PC6, PC7, PC8 / PA5, PB0, PB1 | Complementary PWM for the high-side (INHx) and low-side (INLx) gates |
-| SPI1 | PB3 SCK, PA6 MISO, PA7 MOSI, PA10 CS | DRV8320S configuration (isolated) |
-| SPI2 | PB13 SCK, PB14 MISO, PB15 MOSI, PB12 CS | AMC131M03 current-sense ADC |
-| SPI3 | PC10 SCK, PB4 MISO, PC12 MOSI, PD2 CS | AS5047P encoder |
-| CAN1 | PA11 RX, PA12 TX | CAN bus |
-| GPIO | PC4 DRV_EN, PA9 DRV_FAULT (EXTI), PB5 AMC_DRDY, PB6 AMC_SYNC/RESET | Driver control and ADC handshake |
-| MCO1 | PA8 | Clock for the AMC131M03 |
-| ADC1 IN1 | PA1 | NTC temperature |
-| UART4 | PC11 RX | Debug serial |
-| SWD | PA13, PA14 | Programming and debugging |
-| IWDG | none | Watchdog |
-
-Clock source: 8 MHz external resonator (HSE). The PLL hasn't been set up yet, so the system clock is still 16 MHz.
-
----
-
 ## PCB
 
 - **4 copper layers.** Inner layers are reference planes: In1 is GND / GNDPWR and In2 is +3V3 / +36V.
@@ -107,32 +87,8 @@ Clock source: 8 MHz external resonator (HSE). The PLL hasn't been set up yet, so
 - Separate net classes for power, gate-drive, current-sense (routed as differential pairs) and CAN traces.
 - Status: all parts are placed and no traces are routed yet. A smaller **62 × 62 mm** version is being worked on separately.
 
----
-
-## Repository layout
-
-```
-FOC_controller/          KiCad 10 project (schematic sheets, PCB, project-local symbol/footprint libraries)
-  *.kicad_sch            Hierarchical schematic (root: FOC_controller.kicad_sch)
-  FOC_controller.kicad_pcb
-  FOC_Power.pretty/, FOC_Shunt.pretty/   Custom footprints (e.g. Kelvin shunt)
-  <part>_KiCad/, <part>.zip              Vendor symbol/footprint downloads
-FOC_firmware/
-  FOC_Driver/FOC_Driver.ioc              STM32CubeMX configuration
-README.md
-```
 
 Open `FOC_controller/FOC_controller.kicad_pro` in **KiCad 10**. The vendor symbol and footprint libraries are referenced through the project-local `sym-lib-table` and `fp-lib-table` files.
-
----
-
-## Open design questions
-
-- **TVS clamping vs. FET voltage rating.** At its rated pulse current the SMBJ48CA clamps at about 77 V, which is above the 60 V rating of the FETs and the DRV8320S. Options: use 80 V FETs, or a lower-voltage TVS plus more bulk capacitance.
-- **Q2/Q3 (DMN10H220L) gate threshold** goes up to 2.5 V, but they're driven from 3.3 V. A logic-level FET would leave more margin.
-- **Ferrite bead values** for FB1/FB2 on the AMC131M03 supply haven't been chosen.
-- **Temperature sensing.** The NTC is on the logic side, so it measures board temperature, not FET temperature. The AMC131M03's spare channel could read a sensor on the power side instead.
-- **DC bus voltage sensing** isn't implemented yet. The same spare AMC131M03 input could measure a resistor divider on the bus.
 
 ---
 
