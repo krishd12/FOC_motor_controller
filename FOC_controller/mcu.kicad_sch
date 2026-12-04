@@ -3883,6 +3883,12 @@
 		(uuid "d41d200e-73a3-4e0f-a46d-627c8283daab")
 	)
 	(junction
+		(at 215.9 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "26329f3b-f644-426e-ba7e-2010f27ad20c")
+	)
+	(junction
 		(at 223.52 46.99)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5182,13 +5188,23 @@
 	)
 	(wire
 		(pts
-			(xy 214.63 109.22) (xy 218.44 109.22)
+			(xy 214.63 109.22) (xy 215.9 109.22)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c0d6635b-4dc2-4c36-916f-ab9a57a85182")
+		(uuid "854ad2e4-7bbd-459d-be79-9ab1e1ae8e75")
+	)
+	(wire
+		(pts
+			(xy 215.9 109.22) (xy 218.44 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2643af8b-3f63-43fc-ae5c-e1f32e259dd3")
 	)
 	(wire
 		(pts
@@ -8207,8 +8223,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x02_Pin")
-		(at 68.58 88.9 0)
+		(lib_id "Connector:Conn_01x03_Pin")
+		(at 68.58 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8227,7 +8243,7 @@
 				)
 			)
 		)
-		(property "Value" "Header 2pos"
+		(property "Value" "Header 3pos"
 			(at 66.548 90.424 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8237,7 +8253,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 			(at 68.58 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -8275,6 +8291,9 @@
 		)
 		(pin "2"
 			(uuid "c5c008a8-62d0-4351-8f69-c1d652e37f6a")
+		)
+		(pin "3"
+			(uuid "a52d7cca-381e-4ccd-beec-d46914628779")
 		)
 		(instances
 			(project "FOC_controller"
@@ -9980,5 +9999,200 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:R_Small_US")
+		(at 215.9 113.03 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7279cd7b-044f-4e94-b9c3-c26fd7dcf47a")
+		(property "Reference" "R32"
+			(at 214.63 112.395 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100K"
+			(at 214.63 114.935 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 215.9 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small US symbol"
+			(at 215.9 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e8960418-ec25-4c43-b155-cd1cc7328e10")
+		)
+		(pin "2"
+			(uuid "f21a1d36-b0b4-41dd-9e61-a3ec23b4aed2")
+		)
+		(instances
+			(project "FOC_controller"
+				(path "/eb39bb60-e016-4310-b4a2-3b3ed9adc75b/ed42fbd5-8438-4f21-b426-dd63e8ded1d7"
+					(reference "R32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 215.9 110.49) (xy 215.9 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "548ce32b-4e91-4d7d-b15f-21ada93618c5")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 215.9 115.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "edf514ab-81dd-437e-b49b-e2c804634496")
+		(property "Reference" "#PWR0101"
+			(at 215.9 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 215.9 119.38 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 215.9 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 215.9 115.57 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "c611c85d-d9bf-43b6-b155-0b0503db0f89")
+		)
+		(instances
+			(project "FOC_controller"
+				(path "/eb39bb60-e016-4310-b4a2-3b3ed9adc75b/ed42fbd5-8438-4f21-b426-dd63e8ded1d7"
+					(reference "#PWR0101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 76.2 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "811c6ac3-47c7-4ba6-800d-fd65dd58766a")
+		(property "Reference" "#PWR0102"
+			(at 76.2 96.52 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 76.2 100.33 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 76.2 96.52 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 76.2 96.52 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "07f96858-4fdf-46df-89ad-da0823772220")
+		)
+		(instances
+			(project "FOC_controller"
+				(path "/eb39bb60-e016-4310-b4a2-3b3ed9adc75b/ed42fbd5-8438-4f21-b426-dd63e8ded1d7"
+					(reference "#PWR0102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 73.66 93.98) (xy 76.2 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbc1ffee-8606-45c2-bd25-64e47181723d")
+	)
+	(wire
+		(pts
+			(xy 76.2 93.98) (xy 76.2 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50eccd8a-eec1-42c8-b014-60dc391ef160")
 	)
 )

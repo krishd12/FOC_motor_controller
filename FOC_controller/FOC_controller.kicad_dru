@@ -1,0 +1,14 @@
+(version 1)
+# --- AI layout rules -------------------------------------------------------
+# Ordinary signal traces (Default class: LV logic, HV logic, encoder, SPI, PWM...) must stay out of the
+# bottom-side power stage (FET column, shunts, phase pours) and out of the layer stack directly under it.
+(rule "signals_out_of_power_stage"
+  (layer "B.Cu")
+  (condition "A.NetClass == 'Default' && A.intersectsArea('AI_POWER_STAGE_B')")
+  (constraint disallow track via))
+# Differential pairs (CANH/CANL, *_SENSE_H/_L) are hand-routed as coupled pairs (0.2 mm / 0.25 mm gap).
+# KiCad only recognises pairs named +/- or P/N, so pair rules here would be no-ops.
+# Isolation: 3 mm barrier is also a rule area (AI_ISOLATION_BARRIER); this keeps any GND/GNDPWR copper apart
+(rule "lv_hv_spacing"
+  (condition "A.NetName == 'GND' && B.NetName == 'GNDPWR'")
+  (constraint clearance (min 3.0mm)))
