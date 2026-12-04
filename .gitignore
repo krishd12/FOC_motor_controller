@@ -1,0 +1,31 @@
+# KiCad: backups, lock files, caches and per-user settings
+*-backups/
+.history/
+~*.lck
+*.lck
+*-bak
+*.kicad_prl
+fp-info-cache
+_autosave-*
+*.kicad_sch.bak
+*.kicad_pcb.bak
+
+# KiCad / fab outputs (regenerate from the project)
+*.rpt
+gerbers/
+production/
+
+# Python
+__pycache__/
+*.pyc
+
+# STM32CubeIDE / build output
+Debug/
+Release/
+.settings/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
