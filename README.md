@@ -4,7 +4,7 @@ Hardware, firmware, test logs and data files for a custom field-oriented control
 
 The goal is a compact, galvanically isolated motor controller that can be **daisy-chained** with other units over CAN and shared power. A PC GUI will show the Id/Iq currents and run position and impedance control across several drivers.
 
-> **Status (December 2026):** The schematic is nearly finished and the STM32 pin configuration (`.ioc`) is in place. The PCB layout has started: parts are placed but nothing is routed yet. No firmware or GUI code has been written.
+> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The 62 × 62 mm PCB is placed, with planes and power pours in, and the CAN and current-sense pairs are routed. The rest of the routing is still to do. No firmware or GUI code has been written yet.
 
 ---
 
@@ -54,15 +54,15 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
    └──────────────────────────────────────────────────────────┘
 ```
 
-### Schematic sheets (`FOC_controller/`)
+### Schematic sheets (`hardware/`)
 
 | Sheet | File | What it contains |
 |---|---|---|
-| Power | `Power.kicad_sch` | XT30 input/output (J1, J10), 10 A input fuse (F1), SMBJ48CA TVS, 220 µF bulk + 10× 10 µF DC-link ceramics, ITP0348S3V3 isolated 3.3 V DC/DC, 400 mA fuse (F3), SM2T3V3A TVS on 3.3 V |
-| Motor driver | `Motor_driver.kicad_sch` | DRV8320S (SPI) gate driver, ISO7760F/ISO7762 digital isolators, optocoupler for the enable line, fault/status LEDs |
-| 3-Phase Inverter | `3_phase_inverter.kicad_sch` | 6× SiR182DP N-MOSFETs, half-bridge decoupling, 1 mΩ Kelvin shunts on phases A and C, AMC131M03 isolated ADC with RC anti-alias filters, phase wire terminals (10–14 AWG) |
+| Power | `power.kicad_sch` | XT30 input/output (J1, J10), 10 A input fuse (F1), SMBJ48CA TVS, 220 µF bulk + 10× 10 µF DC-link ceramics, ITP0348S3V3 isolated 3.3 V DC/DC, 400 mA fuse (F3), SM2T3V3A TVS on 3.3 V |
+| Motor driver | `gate_driver.kicad_sch` | DRV8320S (SPI) gate driver, ISO7760F/ISO7762 digital isolators, optocoupler for the enable line, fault/status LEDs |
+| 3-Phase Inverter | `inverter.kicad_sch` | 6× SiR182DP N-MOSFETs, half-bridge decoupling, 1 mΩ Kelvin shunts on phases A and C, AMC131M03 isolated ADC with RC anti-alias filters, phase wire terminals (10–14 AWG) |
 | MCU | `mcu.kicad_sch` | STM32F405RGT7, 8 MHz ceramic resonator, SWD/UART/BOOT0 headers, reset button, NTC thermistor |
-| CAN + Magnetic Encoder | `CAN_Magentic_Encoder.kicad_sch` | SN65HVD230 CAN transceiver with a jumper for the 120 Ω termination, AS5047P 14-bit magnetic encoder |
+| CAN + Magnetic Encoder | `can_encoder.kicad_sch` | SN65HVD230 CAN transceiver with a jumper for the 120 Ω termination, AS5047P 14-bit magnetic encoder |
 
 ### Key parts
 
@@ -81,20 +81,26 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 
 ## PCB
 
-- **4 copper layers.** Inner layers are reference planes: In1 is GND / GNDPWR and In2 is +3V3 / +36V.
-- **70 × 70 mm** board with an M3 mounting hole in each corner (the version committed now).
-- The **encoder sits at the centre of the bottom side**, facing the motor's magnet. The power stage runs along the right edge and bottom of the board.
-- Separate net classes for power, gate-drive, current-sense (routed as differential pairs) and CAN traces.
-- Status: all parts are placed and no traces are routed yet. A smaller **62 × 62 mm** version is being worked on separately.
+| Top | Bottom (motor side) |
+|---|---|
+| ![Top side of the PCB](docs/images/board-top.png) | ![Bottom side of the PCB](docs/images/board-bottom.png) |
 
+- **62 × 62 mm, 4 copper layers**, with an M3 mounting hole in each corner.
+- **Isolation:** an L-shaped 3 mm barrier with no copper on any layer. The isolators sit across it, right next to the gate driver.
+- **Inner layers are planes.** In1 is GND (logic side) and GNDPWR (power side). In2 is +3V3 (logic side) and +36V, which is only under the power stage. The rest of In2 on the power side is GNDPWR.
+- **Encoder at the centre of the bottom side**, facing the motor's magnet. The FETs and phase pads are along one edge.
+- **Net classes:** Power, Gate, Sense (differential pairs) and CAN. A custom DRC rule (`FOC_controller.kicad_dru`) stops logic traces from running through the power stage.
+- **Status:** CAN and the two current-sense pairs are routed. About 240 connections are still unrouted. DRC reports 0 errors; the warnings are mostly about silkscreen.
 
-Open `FOC_controller/FOC_controller.kicad_pro` in **KiCad 10**. The vendor symbol and footprint libraries are referenced through the project-local `sym-lib-table` and `fp-lib-table` files.
+Open `hardware/FOC_controller.kicad_pro` in **KiCad 10**. Every non-standard part is in the project's own libraries ([`hardware/libraries/`](hardware/libraries/)), so no extra library setup is needed. The STM32CubeMX configuration is `firmware/FOC_Driver/FOC_Driver.ioc`.
+
+The design review and the next layout decisions are in [`docs/design-review.md`](docs/design-review.md). The AI-assisted revision that produced this layout is archived as-is on the [`ai-revision`](https://github.com/krishd12/FOC_motor_controller/tree/ai-revision) branch, along with its scripts and pre-edit backups.
 
 ---
 
 ## Roadmap
 
-1. Finish the schematic and decide the open questions above
+1. Decide the open items in the [design review](docs/design-review.md)
 2. Route the PCB, pass DRC, generate fabrication files
 3. Order boards, assemble, bring up power and logic
 4. Firmware: drivers for the peripherals → open-loop spin → closed current loop (Id/Iq) → velocity, position and impedance control
