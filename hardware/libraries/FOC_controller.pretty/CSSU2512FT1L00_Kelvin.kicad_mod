@@ -1,0 +1,120 @@
+(footprint "CSSU2512FT1L00_Kelvin"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Stackpole 1 mOhm CSSU2512. Split lands for PCB Kelvin sensing. Current pads 1/4, sense pads 2/3.")
+	(property "Reference" "REF**"
+		(at 0 -2.8 0)
+		(layer "F.SilkS")
+		(uuid "48253f92-c9e9-4a2c-a53b-246442ebf309")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "CSSU2512FT1L00"
+		(at 0 2.8 0)
+		(layer "F.Fab")
+		(uuid "0bfcc251-49a6-46a2-ab6d-5f30b3abb037")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9cec1280-8e0b-4f15-b373-b0a5abdd4c36")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b28877d2-fa89-4cfe-b66a-995c55dd8071")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.42 -1.66)
+		(end 0.42 -1.66)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c3ec2191-cdd4-4c94-8930-9ea3ed5a641d")
+	)
+	(fp_line
+		(start -0.42 1.66)
+		(end 0.42 1.66)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f17909b6-c0a1-4577-8e56-923f07107c87")
+	)
+	(fp_rect
+		(start -4.15 -2.1)
+		(end 4.15 2.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "99ed6911-ab18-43fd-9110-447c67a13a3a")
+	)
+	(fp_rect
+		(start -3.175 -1.525)
+		(end 3.175 1.525)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b48a6a93-7ac4-4b8d-a080-3f8afdaf8f00")
+	)
+	(pad "1" smd rect
+		(at -2.265 -0.48)
+		(size 3.23 2.72)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8c37d03f-a0ec-458d-91ff-7f9c50d38073")
+	)
+	(pad "2" smd rect
+		(at -2.265 1.46)
+		(size 3.23 0.76)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "db40fbd3-7b81-4f89-9038-bcc44ca3847d")
+	)
+	(pad "3" smd rect
+		(at 2.265 1.46)
+		(size 3.23 0.76)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b399f258-35d3-4dfe-ba77-e3719ba3dcc2")
+	)
+	(pad "4" smd rect
+		(at 2.265 -0.48)
+		(size 3.23 2.72)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "eef773b6-89fe-47aa-98cd-9a4f65a06d5c")
+	)
+	(embedded_fonts no)
+)
