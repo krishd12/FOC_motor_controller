@@ -63,12 +63,25 @@ The custom rule `signals_out_of_power_stage` in `FOC_controller.kicad_dru` repor
 - **Phase A sense:** from R4's Kelvin pads to the RC filter, on F.Cu over the In1 GNDPWR plane.
 - **Phase C sense:** from R6 to the RC filter, on B.Cu.
 
-### Next steps
-1. **Gate drive.** The DRV8320 pins run A → B → C around the package, but the FET column on the board is B / A / C. So the gate traces can't fan out on one layer without crossing. Options:
-   - **(a)** Reorder the phases to C / B / A from top to bottom.
-   - **(b)** Keep the order and give each crossing a short via hop. Keep the gate traces on B.Cu inside their own source pour: GHx inside SHx, GLx inside SLx/GND.
+### Gate-drive channel mapping (decided: option a)
+The DRV8320's gate pins leave the package in the order A (south edge), B (east edge, south), C (east edge, north). The FET column under it runs B / A / C from top to bottom, so the B and C gate bundles crossed. The driver's three channels are identical, so they're rotated instead of moving any parts or copper:
 
-   (b) is the suggested route.
+| DRV channel | U4 pins | Drives | FETs | Shunt | Phase pad |
+|---|---|---|---|---|---|
+| A | 5–8, 25–26 | **phase C** | Q11 / Q12 (bottom pair) | R6 | J9 |
+| B | 9–12, 27–28 | **phase A** | Q7 / Q8 (middle pair, under U4) | R4 | J7 |
+| C | 13–16, 29–30 | **phase B** | Q9 / Q10 (top pair) | — (SLC tied to GNDPWR) | J8 |
+
+The ISO7760 channels (U8) are reassigned the same way, so its outputs OUTA–OUTF line up one-to-one with U4 pins 25–30. That makes the HV-side PWM links between U8 and U4 crossing-free (before the change there were 3 crossings).
+
+Net names are unchanged everywhere: `INHA_ISO` (TIM8 CH1, PC6) still drives phase A, `A_SENSE` is still phase A's shunt, and so on. Only labels in `gate_driver.kicad_sch` changed, and a note next to U4 records the mapping. Measured on straight-line connections, gate crossings drop from 6 to 1, and total gate length drops from 60 mm to 49 mm. The one remaining crossing is GHC/GLC inside phase C. It goes away because those two gates are on different FETs and leave U4 through separate vias.
+
+**Firmware notes:**
+- DRV8320S SPI per-phase fault bits (VDS_HA, VDS_LA, VGS_HA, VGS_LA, … for B and C) use the **driver's** channel letters. Bit "A" means phase C, "B" means phase A and "C" means phase B.
+- Use 6x or 3x PWM mode. 1x mode assigns fixed roles to the INHA/INLA… pins (commutation table, hall inputs), and those no longer match the phases.
+
+### Next steps
+1. Route the gate loops: each GHx with its SHx and each GLx with its SLx/GNDPWR, as via pairs right beside U4. Keep the gate vias together so the In2 +36V plane under the FETs stays solid.
 2. Route the remaining ~240 connections (MCU, encoder, isolator logic, SPI, PWM and supplies). Never cross the barrier except through the parts that bridge it.
 3. Optional: rename the sense and CAN nets to `+`/`-` or `P`/`N` (for example `CAN_P`/`CAN_N`). KiCad's interactive differential-pair router and diff-pair rules only recognise those suffixes.
 4. Mechanical: check that the motor and magnet holder clear the bottom-side parts. The tallest are the SOIC-16W isolators (about 2.65 mm) and the FETs (about 1 mm).
