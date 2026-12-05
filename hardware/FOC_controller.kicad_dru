@@ -12,3 +12,9 @@
 (rule "lv_hv_spacing"
   (condition "A.NetName == 'GND' && B.NetName == 'GNDPWR'")
   (constraint clearance (min 3.0mm)))
+
+# JLCPCB 4-layer, 2 oz outer copper: keep outer-layer tracks and gaps at or above 0.2 mm.
+(rule "outer_2oz_minimums"
+  (layer outer)
+  (constraint track_width (min 0.2mm))
+  (constraint clearance (min 0.2mm)))

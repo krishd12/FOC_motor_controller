@@ -5,6 +5,222 @@
 	(uuid "2407f116-492d-4681-b4d9-f0a414ac0e6d")
 	(paper "A4")
 	(lib_symbols
+		(symbol "Connector_Generic:Conn_01x04"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x04"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x04_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "FOC_controller:AS5047P-ATSM"
 			(pin_names
 				(offset 1.016)
@@ -3318,8 +3534,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_01x03_Socket")
-		(at 33.02 86.36 180)
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 33.02 86.36 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3329,7 +3546,7 @@
 		(dnp no)
 		(uuid "89ce93fb-06e4-4376-aa5d-e5850598d108")
 		(property "Reference" "J6"
-			(at 33.02 80.01 0)
+			(at 33.02 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3338,8 +3555,18 @@
 				)
 			)
 		)
-		(property "Value" "CAN (H/L/GND)"
-			(at 33.655 83.82 0)
+		(property "Value" "CAN in"
+			(at 30.48 95.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
+			(at 33.02 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3349,8 +3576,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical"
-			(at 33.02 88.9 0)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
+			(at 33.02 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3360,19 +3587,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 33.02 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
-			(at 33.02 88.9 0)
+		(property "Description" "JST-GH 4-pin CAN (1 NC, 2 CANH, 3 CANL, 4 GND)"
+			(at 33.02 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3383,13 +3599,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "ea9cfb7c-efed-4c43-a6d5-0e984cb82157")
+			(uuid "c626d62c-03c1-4a2a-bc2a-4e0a22793857")
 		)
 		(pin "2"
-			(uuid "d799221b-18e1-4148-b176-0052a57d6415")
+			(uuid "e747a436-2951-4d0a-ba15-c9b3570f39d9")
 		)
 		(pin "3"
-			(uuid "ef7c2006-816e-4b6f-90ea-9431e0901735")
+			(uuid "0edf112a-7207-4d83-93ef-21cd65de0c4e")
+		)
+		(pin "4"
+			(uuid "ca5c8128-fcf6-45da-a5dc-861a013d3d11")
 		)
 		(instances
 			(project "FOC_controller"
@@ -3831,9 +4050,33 @@
 			)
 		)
 	)
+	(no_connect
+		(at 38.1 83.82)
+		(uuid "5b490522-5ea9-4340-a369-10e1fa3ad07d")
+	)
+	(wire
+		(pts
+			(xy 38.1 91.44) (xy 39.37 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "825225c4-7d4a-4260-bdd2-84495aba5da2")
+	)
+	(wire
+		(pts
+			(xy 39.37 91.44) (xy 39.37 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46130275-78ab-4ee7-8c1e-86ed0c4ecdc7")
+	)
 	(symbol
 		(lib_id "power:GND")
-		(at 39.37 78.74 180)
+		(at 39.37 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3841,56 +4084,228 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "415a53f0-397e-4d0c-a0d8-68142de125ab")
-		(property "Reference" "#PWR0103"
-			(at 39.37 78.74 0)
+		(uuid "292b1de0-d663-46a9-b910-d277e0cf46fc")
+		(property "Reference" "#PWR0104"
+			(at 39.37 93.98 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "GND"
-			(at 39.37 74.92999999999999 0)
+			(at 39.37 97.79 0)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 39.37 78.74 0)
+			(at 39.37 93.98 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" ""
-			(at 39.37 78.74 0)
+			(at 39.37 93.98 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "ee4381cf-1ec3-42da-9150-11fd4c00effc")
+			(uuid "cea00b81-3c44-4b0c-afbb-5fda05f43192")
 		)
 		(instances
 			(project "FOC_controller"
 				(path "/eb39bb60-e016-4310-b4a2-3b3ed9adc75b/3d61785a-2327-4320-be99-c1155766be3c"
-					(reference "#PWR0103")
+					(reference "#PWR0104")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 38.1 83.82) (xy 39.37 83.82)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 33.02 101.6 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "24f2b732-8874-45fd-9fd7-751b0f973bd6")
+		(property "Reference" "J11"
+			(at 33.02 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
-		(stroke
-			(width 0)
-			(type default)
+		(property "Value" "CAN out"
+			(at 30.48 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
-		(uuid "938d212a-21a5-40ef-a1db-4526489774e1")
+		(property "Footprint" "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
+			(at 33.02 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
+			(at 33.02 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "JST-GH 4-pin CAN (1 NC, 2 CANH, 3 CANL, 4 GND)"
+			(at 33.02 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "321442d4-ff2d-4e6f-b37f-567037d3374b")
+		)
+		(pin "2"
+			(uuid "ef5fcce0-aa13-4c48-ba25-0eb77791da9c")
+		)
+		(pin "3"
+			(uuid "9d02cc1b-9a35-46a4-a5c6-d581fed477e2")
+		)
+		(pin "4"
+			(uuid "90ff1d99-a89c-4825-a224-c5202ee92647")
+		)
+		(instances
+			(project "FOC_controller"
+				(path "/eb39bb60-e016-4310-b4a2-3b3ed9adc75b/3d61785a-2327-4320-be99-c1155766be3c"
+					(reference "J11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 38.1 99.06)
+		(uuid "0fea6e37-8db1-4779-9d7f-a8e0349e137f")
 	)
 	(wire
 		(pts
-			(xy 39.37 83.82) (xy 39.37 78.74)
+			(xy 38.1 101.6) (xy 41.91 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "35143796-8157-4ec1-b121-7a1d88450323")
+		(uuid "ec496b1a-f314-4c95-8538-81a8a00bf2c5")
+	)
+	(label "CANH"
+		(at 41.91 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b5f66526-9428-41e7-941b-de2ee50f0628")
+	)
+	(wire
+		(pts
+			(xy 38.1 104.14) (xy 41.91 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a122ef7e-33ef-46e3-83b9-9dbc0bae2ba3")
+	)
+	(label "CANL"
+		(at 41.91 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "14f35316-8537-4979-a24f-92f992a04441")
+	)
+	(wire
+		(pts
+			(xy 38.1 106.68) (xy 39.37 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f6a5330-7862-4bde-8751-25c556db4eea")
+	)
+	(wire
+		(pts
+			(xy 39.37 106.68) (xy 39.37 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "294a96df-f35d-4a80-8af3-dfb4a68d1c0b")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 39.37 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9d384a11-b29f-40f5-955d-64f20cd5daf8")
+		(property "Reference" "#PWR0105"
+			(at 39.37 109.22 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 39.37 113.03 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 39.37 109.22 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 39.37 109.22 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "1ea41e81-e12b-4ed1-b509-903b59a171d6")
+		)
+		(instances
+			(project "FOC_controller"
+				(path "/eb39bb60-e016-4310-b4a2-3b3ed9adc75b/3d61785a-2327-4320-be99-c1155766be3c"
+					(reference "#PWR0105")
+					(unit 1)
+				)
+			)
+		)
 	)
 )
