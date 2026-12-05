@@ -4,7 +4,7 @@ Hardware, firmware, test logs and data files for a custom field-oriented control
 
 The goal is a compact, galvanically isolated motor controller that can be **daisy-chained** with other units over CAN and shared power. A PC GUI will show the Id/Iq currents and run position and impedance control across several drivers.
 
-> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The 62 × 62 mm PCB is placed and almost fully routed (power stage, gate drive, MCU, encoder, CAN and current sense), with ground pours and stitching. About 20 connections between the isolators and the gate driver are still to route by hand. No firmware or GUI code has been written yet.
+> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The 70 × 70 mm PCB is fully routed (0 DRC errors, 0 unconnected) with ground pours; stitching vias are still to be added by hand. No firmware or GUI code has been written yet.
 
 ---
 
@@ -21,7 +21,7 @@ The goal is a compact, galvanically isolated motor controller that can be **dais
 
 ## System architecture
 
-The board has two domains separated by a 3 mm isolation barrier (an L-shaped gap in the layout):
+The board has two domains separated by a 1.5 mm isolation barrier (an L-shaped gap in the layout):
 
 - **HV / power domain** (`GNDPWR`, +36 V): the gate driver, the power FETs, the current shunts and the high-voltage side of the current-sense ADC.
 - **LV / logic domain** (`GND`, +3.3 V): the MCU, the encoder, CAN and the debug connectors.
@@ -45,12 +45,12 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
       ITP0348S3V3 isolated DC/DC                │
    ┌────────┼──── LV domain ───────────────────┼──────────────┐
    │   STM32F405RGT ◄─── SPI2 ───────────────────┘
-   │     ├─ TIM8 complementary PWM → isolators → DRV8320S
-   │     ├─ SPI1 → DRV8320S configuration (through ISO7762)
+   │     ├─ TIM1 complementary PWM → isolators → DRV8320S
+   │     ├─ SPI3 → DRV8320S configuration (through ISO7762)
    │     ├─ SPI3 → AS5047P magnetic encoder (board centre)
    │     ├─ CAN1 → SN65HVD230 → CAN bus (120 Ω termination jumper)
    │     ├─ ADC1 → NTC thermistor
-   │     └─ UART4, SWD, BOOT0 jumper, reset button
+   │     └─ USART6, SWD, BOOT0 jumper, reset button
    └──────────────────────────────────────────────────────────┘
 ```
 
@@ -85,12 +85,12 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 |---|---|
 | ![Top side of the PCB](docs/images/board-top.png) | ![Bottom side of the PCB](docs/images/board-bottom.png) |
 
-- **62 × 62 mm, 4 copper layers**, with an M3 mounting hole in each corner.
-- **Isolation:** an L-shaped 3 mm barrier with no copper on any layer. The isolators sit across it, right next to the gate driver.
+- **70 × 70 mm, 4 copper layers**, with an M3 mounting hole in each corner.
+- **Isolation:** an L-shaped 1.5 mm barrier with no copper on any layer. The isolators sit across it, right next to the gate driver.
 - **Inner layers are planes.** In1 is GND (logic side) and GNDPWR (power side). In2 is +3V3 (logic side) and +36V, which is only under the power stage. The rest of In2 on the power side is GNDPWR.
 - **Encoder at the centre of the bottom side**, facing the motor's magnet. The FETs and phase pads are along one edge.
 - **Net classes:** Power, Gate, Sense (differential pairs) and CAN. A custom DRC rule (`FOC_controller.kicad_dru`) stops logic traces from running through the power stage.
-- **Status:** everything except about 20 connections in the isolator-to-DRV8320 corner is routed; the list is in [docs/design-review.md](docs/design-review.md#routing-status). DRC reports 0 errors; the warnings are mostly silkscreen overlaps. Planned fab: JLCPCB 4-layer, 2 oz outer copper, ENIG.
+- **Status:** fully routed, DRC 0 errors and 0 unconnected. Stitching vias are left to add by hand. Planned fab: JLCPCB 4-layer, 2 oz outer copper, ENIG.
 
 Open `hardware/FOC_controller.kicad_pro` in **KiCad 10**. Every non-standard part is in the project's own libraries ([`hardware/libraries/`](hardware/libraries/)), so no extra library setup is needed. The STM32CubeMX configuration is `firmware/FOC_Driver/FOC_Driver.ioc`.
 

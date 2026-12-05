@@ -27,15 +27,15 @@ These were checked with a netlist diff, which showed only these changes. ERC sho
 - [ ] AS5047P: the datasheet suggests 100 nF on VDD **and** 1 µF on VDD3V3. Each pin has only 100 nF now.
 - [ ] DRV_EN relies on the DRV8320's internal pull-down. An external ~100k to GNDPWR would make it explicit.
 
-Checked and OK: the TIM8 complementary PWM pins, the SPI1/2/3 pin choices, the isolator channel directions, ISO7760**F** (outputs fail low) on the PWM lines, the DRV charge-pump caps, the Kelvin shunt orientation and the CAN pins.
+Checked and OK: the TIM1 complementary PWM pins, the SPI1/2/3 pin choices, the isolator channel directions, ISO7760**F** (outputs fail low) on the PWM lines, the DRV charge-pump caps, the Kelvin shunt orientation and the CAN pins.
 
 ---
 
-## Layout v2 (62 × 62 mm)
+## Layout v2 (70 × 70 mm)
 
 ### Floor plan
 - The encoder U6 is at the exact centre of the board on the bottom side, which faces the magnet. M3 mounting holes are 3.5 mm in from each corner.
-- An **L-shaped 3 mm isolation barrier** separates the logic block (where the MCU and encoder are) from the power strip and the bottom power band. The barrier area allows no copper on any layer. Only U2 (DC/DC), U3 (AMC131M03), U5 (optocoupler), U8 and U9 (isolators) cross it.
+- An **L-shaped 1.5 mm isolation barrier** separates the logic block (where the MCU and encoder are) from the power strip and the bottom power band. The barrier area allows no copper on any layer. Only U2 (DC/DC), U3 (AMC131M03), U5 (optocoupler), U8 and U9 (isolators) cross it.
 - The isolators sit across the barrier right next to the DRV8320, so its logic pins reach them in a few millimetres and no logic trace crosses the power stage.
 - The half-bridge caps are oriented with VM beside each high-side drain and GND beside each low-side source. Each shunt's force pad is beside its low-side source.
 - The AMC131M03 RC filters are directly under its input pins. Test points TP4–TP7 for the current-sense lines are on the bottom side.
@@ -69,14 +69,13 @@ The outer GND/GNDPWR pours have the lowest priority, so they only fill what the 
 The custom rule `signals_out_of_power_stage` in `FOC_controller.kicad_dru` reports any Default-class track or via on B.Cu inside the power-stage area as a DRC error. The minimum drill size is set to 0.25 mm for the sense vias, so check this against your fab's minimum.
 
 ### Routing status
-Everything except about 20 connections is routed, with **0 DRC errors**. Power and gate nets were routed first, with B.Cu open under the FETs. All other nets were routed afterwards with the B.Cu power-stage keepout in force.
+The board is **fully routed: 0 DRC errors, 0 unconnected**. Stitching vias were removed and are to be added by hand.
 
-**Still to route (by hand, in KiCad's interactive router):**
-- The isolator-to-driver strip between U8/U9 and U4: INHA, INLA, INHB, INHC, INLC; DRV_MOSI, DRV_SCLK, DRV_CS, DRV_MISO (through R24); DRV_EN (TP9, U5); and DRV_FAULT (R7, R8, TP8, U9).
-- Around U4: +3V3_HV from C41 to U4 pin 24 and to Q1; the charge-pump caps (U4 pin 2 to C32, pin 32 to C33); and Net-(D4-A) from R25 to the FAULT LED D4.
-- AMC_MISO from U3 to U1 and R13, on the logic side.
-
-U4 sits inside the power-stage keepout, so its interface nets have to stay on F.Cu there. The autorouters could only get through by breaking that rule. To open a channel, move Q1, R7/R8/R24/R25 and TP8/TP9 up and right, away from U4's top and left edges.
+- **MCU pin remap** (net names unchanged, `.ioc` updated): PWM on TIM1 (CH1/CH1N = phase B on PA8/PB13, CH2/CH2N = phase A on PA9/PB14, CH3/CH3N = phase C on PA10/PB15); DRV8320 on SPI3 (PC10/PB4/PC12, CS PA15, FAULT PB5 on EXTI5 falling, EN PB6); AMC131M03 on SPI2 (PB10/PC2/PC3, CS PC1, DRDY PA2, SYNC PA3) clocked by MCO2 (PC9, HSE 8 MHz); AS5047P on SPI1 (PA5/PA6/PA7, CS PA4); CAN1 PB8/PB9; UART header on USART6 (PC6/PC7); T_SENSE on ADC1_IN15 (PC5).
+- **U9 (ISO7762) channels permuted:** A unused, B = CS, C = SCLK, D = MOSI (E/F unchanged).
+- **HV logic:** PWM runs on F.Cu from U8 to U4 crossing-free. DRV SPI goes through vias beside U9, then F.Cu into U4's top pins. DRV_EN runs from U5 along the bottom edge on B.Cu and up a free F.Cu column at x≈159. The MISO pull-up R24 sits beside the U9 vias; the FAULT pull-up and LED driver (R7, R8, Q1, R25, D4) sit on the outer side of the bundle.
+- **Moves:** U2 moved up 2.4 mm (its +36V_FUSED pin is now connected); C44/C45 moved to B.Cu under U8; C32/C33 re-placed for the charge pump; GHC uses B.Cu below Q8.
+- **Silkscreen:** the "FAULT" label is stale (D4 is now top-right, next to Q1).
 
 ### Gate-drive channel mapping (decided: option a)
 The DRV8320's gate pins leave the package in the order A (south edge), B (east edge, south), C (east edge, north). The FET column under it runs B / A / C from top to bottom, so the B and C gate bundles crossed. The driver's three channels are identical, so they're rotated instead of moving any parts or copper:
@@ -89,14 +88,14 @@ The DRV8320's gate pins leave the package in the order A (south edge), B (east e
 
 The ISO7760 channels (U8) are reassigned the same way, so its outputs OUTA–OUTF line up one-to-one with U4 pins 25–30. That makes the HV-side PWM links between U8 and U4 crossing-free (before the change there were 3 crossings).
 
-Net names are unchanged everywhere: `INHA_ISO` (TIM8 CH1, PC6) still drives phase A, `A_SENSE` is still phase A's shunt, and so on. Only labels in `gate_driver.kicad_sch` changed, and a note next to U4 records the mapping. Measured on straight-line connections, gate crossings drop from 6 to 1, and total gate length drops from 60 mm to 49 mm. The one remaining crossing is GHC/GLC inside phase C. It goes away because those two gates are on different FETs and leave U4 through separate vias.
+Net names are unchanged everywhere: `INHA_ISO` (TIM1 CH2, PA9) still drives phase A, `A_SENSE` is still phase A's shunt, and so on. Only labels in `gate_driver.kicad_sch` changed, and a note next to U4 records the mapping. Measured on straight-line connections, gate crossings drop from 6 to 1, and total gate length drops from 60 mm to 49 mm. The one remaining crossing is GHC/GLC inside phase C. It goes away because those two gates are on different FETs and leave U4 through separate vias.
 
 **Firmware notes:**
 - DRV8320S SPI per-phase fault bits (VDS_HA, VDS_LA, VGS_HA, VGS_LA, … for B and C) use the **driver's** channel letters. Bit "A" means phase C, "B" means phase A and "C" means phase B.
 - Use 6x or 3x PWM mode. 1x mode assigns fixed roles to the INHA/INLA… pins (commutation table, hall inputs), and those no longer match the phases.
 
 ### Next steps
-1. Route the ~20 connections listed above, then refill zones (B) and re-run DRC.
+1. Add stitching vias, refill zones and re-run DRC.
 2. Run **Update PCB from Schematic** once. It clears the two parity warnings (empty Description fields on J5 and R32).
 3. Recommendations for the power stage:
    - There are only a few thermal vias under the high-side drain tabs, because the DRV cluster sits above them on the top side. If the FETs run hot, move C41/C10–C13/C31–C33 to open more via sites.
