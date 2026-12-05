@@ -10,7 +10,7 @@ This summarises the AI-assisted schematic review and layout v2 (December 2026). 
 |---|---|---|---|
 | 1 | **BOOT0 floats** when there's no jumper on J2, so the MCU can boot into the ROM bootloader at random | Added **R32 100k** from BOOT0 to GND. With the J2 jumper fitted, BOOT0 still sees about 3.0 V through R15 10k | mcu |
 | 2 | **DRV8320S SDO is open-drain.** The 100k pull-up (R24) gives about 1 µs rise time through the isolator, so SPI read-back fails above a few hundred kHz | **R24 100k → 4.7k** | gate_driver |
-| 3 | **CAN connector had no GND pin.** The logic domain is galvanically isolated, so the CAN common mode had no reference | **J6 → 3-pin (CANL, CANH, GND)** | can_encoder |
+| 3 | **CAN connector had no GND pin.** The logic domain is galvanically isolated, so the CAN common mode had no reference. It also had no second connector for daisy-chaining | **J6 "CAN in" + J11 "CAN out": 2× JST-GH 4-pin (SM04B-GHS-TB), pinout 1 NC, 2 CANH, 3 CANL, 4 GND** | can_encoder |
 | 4 | **UART header had no GND pin**, for the same reason | **J5 → 3-pin (TX, RX, GND)** | mcu |
 | 5 | C15 (ITP0348 3V3 output cap) had the value "?C" | **10 µF** | power |
 
@@ -40,13 +40,23 @@ Checked and OK: the TIM8 complementary PWM pins, the SPI1/2/3 pin choices, the i
 - The half-bridge caps are oriented with VM beside each high-side drain and GND beside each low-side source. Each shunt's force pad is beside its low-side source.
 - The AMC131M03 RC filters are directly under its input pins. Test points TP4–TP7 for the current-sense lines are on the bottom side.
 
-### Stack-up
+### Stack-up (decided: JLCPCB 4-layer, 2 oz outer copper, ENIG)
 | Layer | Logic side | Power side |
 |---|---|---|
-| F.Cu | signals | DC-link strips under C4–C9 |
+| F.Cu | signals + GND pour | DC-link strips under C4–C9, GNDPWR pour elsewhere |
 | In1.Cu | GND plane | GNDPWR plane |
 | In2.Cu | +3V3 plane | +36V_FUSED under the power stage, GNDPWR elsewhere |
-| B.Cu | signals | VM, GNDPWR, shunt-sense (SLx) and switch-node (SHx) pours to the phase pads |
+| B.Cu | signals + GND pour | VM, GNDPWR, shunt-sense (SLx) and switch-node (SHx) pours to the phase pads, GNDPWR pour elsewhere |
+
+The outer GND/GNDPWR pours have the lowest priority, so they only fill what the signals and power pours leave free. A 2.5 mm stitching-via grid ties them to In1 (46 GND, 121 GNDPWR). Rule `outer_2oz_minimums` in the `.kicad_dru` holds outer-layer tracks and clearances to 0.2 mm for 2 oz etching. Confirm the 2 oz 4-layer stack-up and its minimums with JLCPCB when you order.
+
+### Layout changes in this pass
+- **CAN:** J6 (in) and J11 (out) are on the left edge with U7's bus pins facing them. CANH/CANL run as a straight 0.2 mm / 0.25 mm-gap pair on F.Cu. CANL makes one short B.Cu hop near J11, and the J4 termination jumper sits right on the bus.
+- **Resonator:** Y1 is right under the MCU clock pins (OSC_IN/OSC_OUT a few mm long, 45° entries). The rule area `AI_Y1_KEEPOUT` removes every plane and pour on all four layers under it, as the resonator datasheet asks. Its GND goes through one short stub and via outside the keepout.
+- **MCU decoupling** moved to the bottom side, directly under U1, so the top side has room for clean fan-out.
+- **LEDs:** D2 (EN) and D4 (FAULT) are on the top edge with silk labels. "CAN IN"/"CAN OUT" and the LV/HV domain labels are on the silkscreen too.
+- **Stitching vias** in the power pours: high-side drain pours to the In2 VM plane, low-side GNDPWR pours to In1, and both DC-link strips. Plus the ground grid above.
+- **Gate drive:** all 11 gate-loop nets (GHx/SHx/GLx/SLx) run from U4 straight down through one via each into the bottom-side FETs. To make room, the cap columns beside U4 moved apart: C31/C10/C12 shifted 0.5/0.5/0.3 mm right and C33/C32/C11/C13 0.3 mm left.
 
 ### Net classes
 | Class | Nets | Track / clearance |
@@ -58,10 +68,15 @@ Checked and OK: the TIM8 complementary PWM pins, the SPI1/2/3 pin choices, the i
 
 The custom rule `signals_out_of_power_stage` in `FOC_controller.kicad_dru` reports any Default-class track or via on B.Cu inside the power-stage area as a DRC error. The minimum drill size is set to 0.25 mm for the sense vias, so check this against your fab's minimum.
 
-### Routed so far
-- **CANH/CANL:** coupled pair on B.Cu, running from J6 to U7, with stubs to R23, J4, TP2 and TP3.
-- **Phase A sense:** from R4's Kelvin pads to the RC filter, on F.Cu over the In1 GNDPWR plane.
-- **Phase C sense:** from R6 to the RC filter, on B.Cu.
+### Routing status
+Everything except about 20 connections is routed, with **0 DRC errors**. Power and gate nets were routed first, with B.Cu open under the FETs. All other nets were routed afterwards with the B.Cu power-stage keepout in force.
+
+**Still to route (by hand, in KiCad's interactive router):**
+- The isolator-to-driver strip between U8/U9 and U4: INHA, INLA, INHB, INHC, INLC; DRV_MOSI, DRV_SCLK, DRV_CS, DRV_MISO (through R24); DRV_EN (TP9, U5); and DRV_FAULT (R7, R8, TP8, U9).
+- Around U4: +3V3_HV from C41 to U4 pin 24 and to Q1; the charge-pump caps (U4 pin 2 to C32, pin 32 to C33); and Net-(D4-A) from R25 to the FAULT LED D4.
+- AMC_MISO from U3 to U1 and R13, on the logic side.
+
+U4 sits inside the power-stage keepout, so its interface nets have to stay on F.Cu there. The autorouters could only get through by breaking that rule. To open a channel, move Q1, R7/R8/R24/R25 and TP8/TP9 up and right, away from U4's top and left edges.
 
 ### Gate-drive channel mapping (decided: option a)
 The DRV8320's gate pins leave the package in the order A (south edge), B (east edge, south), C (east edge, north). The FET column under it runs B / A / C from top to bottom, so the B and C gate bundles crossed. The driver's three channels are identical, so they're rotated instead of moving any parts or copper:
@@ -81,7 +96,12 @@ Net names are unchanged everywhere: `INHA_ISO` (TIM8 CH1, PC6) still drives phas
 - Use 6x or 3x PWM mode. 1x mode assigns fixed roles to the INHA/INLA… pins (commutation table, hall inputs), and those no longer match the phases.
 
 ### Next steps
-1. Route the gate loops: each GHx with its SHx and each GLx with its SLx/GNDPWR, as via pairs right beside U4. Keep the gate vias together so the In2 +36V plane under the FETs stays solid.
-2. Route the remaining ~240 connections (MCU, encoder, isolator logic, SPI, PWM and supplies). Never cross the barrier except through the parts that bridge it.
-3. Optional: rename the sense and CAN nets to `+`/`-` or `P`/`N` (for example `CAN_P`/`CAN_N`). KiCad's interactive differential-pair router and diff-pair rules only recognise those suffixes.
-4. Mechanical: check that the motor and magnet holder clear the bottom-side parts. The tallest are the SOIC-16W isolators (about 2.65 mm) and the FETs (about 1 mm).
+1. Route the ~20 connections listed above, then refill zones (B) and re-run DRC.
+2. Run **Update PCB from Schematic** once. It clears the two parity warnings (empty Description fields on J5 and R32).
+3. Recommendations for the power stage:
+   - There are only a few thermal vias under the high-side drain tabs, because the DRV cluster sits above them on the top side. If the FETs run hot, move C41/C10–C13/C31–C33 to open more via sites.
+   - Add an extra 100 nF HF cap per half-bridge, as close as possible to each HS drain / LS source pair.
+   - Several gate vias land in or right next to FET pads. Ask JLCPCB for via plugging (epoxy fill + cap) so solder doesn't wick away from the bottom-side FETs.
+4. Clean up the ~30 reference-designator silkscreen overlaps before ordering.
+5. Optional: rename the sense and CAN nets to `+`/`-` or `P`/`N` (for example `CAN_P`/`CAN_N`). KiCad's interactive differential-pair router and diff-pair rules only recognise those suffixes.
+6. Mechanical: check that the motor and magnet holder clear the bottom-side parts. The tallest are the SOIC-16W isolators (about 2.65 mm) and the FETs (about 1 mm).

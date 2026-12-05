@@ -4,7 +4,7 @@ Hardware, firmware, test logs and data files for a custom field-oriented control
 
 The goal is a compact, galvanically isolated motor controller that can be **daisy-chained** with other units over CAN and shared power. A PC GUI will show the Id/Iq currents and run position and impedance control across several drivers.
 
-> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The 62 × 62 mm PCB is placed, with planes and power pours in, and the CAN and current-sense pairs are routed. The rest of the routing is still to do. No firmware or GUI code has been written yet.
+> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The 62 × 62 mm PCB is placed and almost fully routed (power stage, gate drive, MCU, encoder, CAN and current sense), with ground pours and stitching. About 20 connections between the isolators and the gate driver are still to route by hand. No firmware or GUI code has been written yet.
 
 ---
 
@@ -90,7 +90,7 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 - **Inner layers are planes.** In1 is GND (logic side) and GNDPWR (power side). In2 is +3V3 (logic side) and +36V, which is only under the power stage. The rest of In2 on the power side is GNDPWR.
 - **Encoder at the centre of the bottom side**, facing the motor's magnet. The FETs and phase pads are along one edge.
 - **Net classes:** Power, Gate, Sense (differential pairs) and CAN. A custom DRC rule (`FOC_controller.kicad_dru`) stops logic traces from running through the power stage.
-- **Status:** CAN and the two current-sense pairs are routed. About 240 connections are still unrouted. DRC reports 0 errors; the warnings are mostly about silkscreen.
+- **Status:** everything except about 20 connections in the isolator-to-DRV8320 corner is routed; the list is in [docs/design-review.md](docs/design-review.md#routing-status). DRC reports 0 errors; the warnings are mostly silkscreen overlaps. Planned fab: JLCPCB 4-layer, 2 oz outer copper, ENIG.
 
 Open `hardware/FOC_controller.kicad_pro` in **KiCad 10**. Every non-standard part is in the project's own libraries ([`hardware/libraries/`](hardware/libraries/)), so no extra library setup is needed. The STM32CubeMX configuration is `firmware/FOC_Driver/FOC_Driver.ioc`.
 
