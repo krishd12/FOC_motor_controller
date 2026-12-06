@@ -58,7 +58,7 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 
 | Sheet | File | What it contains |
 |---|---|---|
-| Power | `power.kicad_sch` | XT30 input/output (J1, J10), 10 A input fuse (F1), SMBJ48CA TVS, 220 µF bulk + 10× 10 µF DC-link ceramics, ITP0348S3V3 isolated 3.3 V DC/DC, 400 mA fuse (F3), SM2T3V3A TVS on 3.3 V |
+| Power | `power.kicad_sch` | XT30 input/output (J1, J10), 10 A input fuse (F1), SMBJ48CA TVS, 220 µF bulk + 7× 10 µF DC-link ceramics, ITP0348S3V3 isolated 3.3 V DC/DC, 400 mA fuse (F3), SM2T3V3A TVS on 3.3 V |
 | Motor driver | `gate_driver.kicad_sch` | DRV8320S (SPI) gate driver, ISO7760F/ISO7762 digital isolators, optocoupler for the enable line, fault/status LEDs |
 | 3-Phase Inverter | `inverter.kicad_sch` | 6× SiR182DP N-MOSFETs, half-bridge decoupling, 1 mΩ Kelvin shunts on phases A and C, AMC131M03 isolated ADC with RC anti-alias filters, phase wire terminals (10–14 AWG) |
 | MCU | `mcu.kicad_sch` | STM32F405RGT7, 8 MHz ceramic resonator, SWD/UART/BOOT0 headers, reset button, NTC thermistor |
@@ -88,6 +88,8 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 - **70 × 68 mm, 4 copper layers**, with an M3 mounting hole in each corner.
 - **Isolation:** an L-shaped 1.5 mm barrier with no copper on any layer. The isolators sit across it, right next to the gate driver.
 - **Inner layers are planes.** In1 is GND (logic side) and GNDPWR (power side). In2 is +3V3 (logic side) and +36V, which is only under the power stage. The rest of In2 on the power side is GNDPWR.
+- **+36V pass-through:** the unfused bus from J1 to J10 (for daisy-chaining) and to the fuse is a copper pour on F.Cu and In2. It runs between the DC-link caps and the phase pads, so the bottom-side phase pours stay whole.
+- **Silkscreen blocks:** each functional area on the top side (RESET, BOOT0, CAN BUS, SWD, UART, 3V3, PWM ISOLATOR, CURRENT SENSE, DRV ENABLE, GATE DRIVER, DC LINK, FAULT) has a box and a title. The header pins are labelled, and so are the phase outputs (A/B/C), VBUS IN/OUT and the isolation barrier.
 - **Encoder at the centre of the bottom side**, facing the motor's magnet. The FETs and phase pads are along one edge.
 - **Net classes:** Power, Gate, Sense (differential pairs) and CAN. A custom DRC rule (`FOC_controller.kicad_dru`) stops logic traces from running through the power stage.
 - **Status:** fully routed, DRC 0 errors and 0 unconnected. Stitching vias are left to add by hand. Planned fab: JLCPCB 4-layer, 2 oz outer copper, ENIG.

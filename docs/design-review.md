@@ -43,9 +43,9 @@ Checked and OK: the TIM1 complementary PWM pins, the SPI1/2/3 pin choices, the i
 ### Stack-up (decided: JLCPCB 4-layer, 2 oz outer copper, ENIG)
 | Layer | Logic side | Power side |
 |---|---|---|
-| F.Cu | signals + GND pour | DC-link strips under C4–C9, GNDPWR pour elsewhere |
+| F.Cu | signals + GND pour | DC-link strips under C4–C9, +36V pass-through bus (J1 → F1 and J1 → J10), GNDPWR pour elsewhere |
 | In1.Cu | GND plane | GNDPWR plane |
-| In2.Cu | +3V3 plane | +36V_FUSED under the power stage, GNDPWR elsewhere |
+| In2.Cu | +3V3 plane | +36V_FUSED under the power stage, +36V pass-through strip beside the phase pads, GNDPWR elsewhere |
 | B.Cu | signals + GND pour | VM, GNDPWR, shunt-sense (SLx) and switch-node (SHx) pours to the phase pads, GNDPWR pour elsewhere |
 
 The outer GND/GNDPWR pours have the lowest priority, so they only fill what the signals and power pours leave free. The stitching-via grid that tied them to In1 was removed in v3 and is to be added by hand. Rule `outer_2oz_minimums` in the `.kicad_dru` holds outer-layer tracks and clearances to 0.2 mm for 2 oz etching. Confirm the 2 oz 4-layer stack-up and its minimums with JLCPCB when you order.
@@ -54,9 +54,16 @@ The outer GND/GNDPWR pours have the lowest priority, so they only fill what the 
 - **CAN:** J6 (in) and J11 (out) are on the left edge with U7's bus pins facing them. CANH/CANL run as a straight 0.2 mm / 0.25 mm-gap pair on F.Cu. CANL makes one short B.Cu hop near J11, and the J4 termination jumper sits right on the bus.
 - **Resonator:** Y1 is right under the MCU clock pins (OSC_IN/OSC_OUT a few mm long, 45° entries). The rule area `AI_Y1_KEEPOUT` removes every plane and pour on all four layers under it, as the resonator datasheet asks. Its GND goes through one short stub and via outside the keepout.
 - **MCU decoupling** moved to the bottom side, directly under U1, so the top side has room for clean fan-out.
-- **LEDs:** D2 (EN) is on the left edge and D4 (FAULT) is at the top right beside its driver Q1, both with silk labels. "CAN IN"/"CAN OUT" and the LV/HV domain labels are on the silkscreen too.
+- **LEDs:** D2 (EN) is on the left edge below the CAN block, and D4 (FAULT) is at the top right beside its driver Q1, both with silk labels. "CAN IN"/"CAN OUT" and the LV/HV domain labels are on the silkscreen too.
 - **Stitching vias:** the general GND/GNDPWR grid was removed in v3 (to be added by hand). Vias that carry current or join a pour to its plane were kept: the DC-link strips, the high-side drain pours to the In2 VM plane and the low-side GNDPWR pours to In1.
 - **Gate drive:** all 11 gate-loop nets (GHx/SHx/GLx/SLx) run from U4 straight down through one via each into the bottom-side FETs. To make room, the cap columns beside U4 moved apart. In v3, C32/C33 were re-placed further left so the charge-pump nets (CPL, CPH, VCP) run on F.Cu without crossings, and GHC drops to B.Cu just below Q8.
+
+### Layout v4 changes
+- **SMD only for the reset button and the enable optocoupler:** SW1 is an XKB TS-1187A 5.1 × 5.1 mm tactile switch. U5 uses the gull-wing (SMD) lead form of the same DIP-4 optocoupler (`SMDIP-4_W9.53mm`), with the same pinout, still straddling the barrier.
+- **+36V pass-through bus:** J1 → F1 and J1 → J10 were 0.2 mm tracks, and the B.Cu one cut through the SHA/SHB/SHC pours. They are now a pour on F.Cu (about 2 mm wide beside the phase pads, wider at the connector pins) and a matching strip on In2, so the bottom-side phase pours are no longer split. The D3 GND via moved off the fuse neck, and three extra vias tie the fuse output to the In2 VM plane.
+- **DC-link caps:** C4–C9 stay as one column on F.Cu over the FETs' switch-node side, with a via between every pair of caps on each side: VM vias down to the In2 plane that feeds the high-side drains, and GND vias down to In1. The column's GND pour also reaches J1's GND pin. The top side directly above the high-side drains carries the DRV gate and sense fan-out. The bottom side beside them already holds the 1 µF hot-loop caps C1–C3 and the shunts, so there was no space to put the bulk caps there. C11–C13 (3× 10 µF) were removed from the schematic and the board. C10 and C31 stay beside U4 as its local VM decoupling. The bus keeps 7× 10 µF ceramics, 3× 1 µF hot-loop caps and the 220 µF bulk cap.
+- **Sense links:** the redundant SHx traces from the FET side to the phase pads were removed (they crossed the new +36V bus). U4's SHx pins still reach the switch nodes through their vias into the bottom-side phase pours.
+- **Top silkscreen:** boxed, titled blocks for every functional area, pin labels on the SWD/UART/BOOT0 headers, A/B/C phase labels, VBUS IN/OUT, and LV/HV and isolation-barrier labels. D2/R19 moved below the CAN block so it could be boxed.
 
 ### Net classes
 | Class | Nets | Track / clearance |
@@ -98,9 +105,10 @@ Net names are unchanged everywhere: `INHA_ISO` (TIM1 CH2, PA9) still drives phas
 1. Add stitching vias, refill zones and re-run DRC.
 2. Run **Update PCB from Schematic** once. It clears the two parity warnings (empty Description fields on J5 and R32).
 3. Recommendations for the power stage:
-   - There are only a few thermal vias under the high-side drain tabs, because the DRV cluster sits above them on the top side. If the FETs run hot, move C41/C10–C13/C31–C33 to open more via sites.
+   - There are only a few thermal vias under the high-side drain tabs, because the DRV cluster sits above them on the top side. If the FETs run hot, move C41/C10/C31–C33 to open more via sites.
    - Add an extra 100 nF HF cap per half-bridge, as close as possible to each HS drain / LS source pair.
    - Several gate vias land in or right next to FET pads. Ask JLCPCB for via plugging (epoxy fill + cap) so solder doesn't wick away from the bottom-side FETs.
-4. Clean up the ~30 reference-designator silkscreen overlaps before ordering.
-5. Optional: rename the sense and CAN nets to `+`/`-` or `P`/`N` (for example `CAN_P`/`CAN_N`). KiCad's interactive differential-pair router and diff-pair rules only recognise those suffixes.
-6. Mechanical: check that the motor and magnet holder clear the bottom-side parts. The tallest are the SOIC-16W isolators (about 2.65 mm) and the FETs (about 1 mm).
+4. Fix the two remaining bottom-side silkscreen overlaps (Q12/R6) before ordering.
+5. Order U5 in the SMD gull-wing lead form (for example PC817 "S" type or EL817S). Its symbol is generic and has no part number.
+6. Optional: rename the sense and CAN nets to `+`/`-` or `P`/`N` (for example `CAN_P`/`CAN_N`). KiCad's interactive differential-pair router and diff-pair rules only recognise those suffixes.
+7. Mechanical: check that the motor and magnet holder clear the bottom-side parts. The tallest are the SOIC-16W isolators (about 2.65 mm) and the FETs (about 1 mm).

@@ -9534,7 +9534,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:DIP-4_W7.62mm"
+		(property "Footprint" "Package_DIP:SMDIP-4_W9.53mm"
 			(at 83.82 93.98 0)
 			(hide yes)
 			(show_name no)
