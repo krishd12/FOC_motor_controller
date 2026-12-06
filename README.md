@@ -4,7 +4,7 @@ Hardware, firmware, test logs and data files for a custom field-oriented control
 
 The goal is a compact, galvanically isolated motor controller that can be **daisy-chained** with other units over CAN and shared power. A PC GUI will show the Id/Iq currents and run position and impedance control across several drivers.
 
-> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The 70 × 68 mm PCB is fully routed (0 DRC errors, 0 unconnected) with ground pours; stitching vias are still to be added by hand. No firmware or GUI code has been written yet.
+> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The 70 × 68 mm PCB is fully routed (0 DRC errors, 0 unconnected), with changes being made to the layout to account for higher current draw and proper isolation.
 
 ---
 
