@@ -4,7 +4,7 @@ Hardware, firmware, test logs and data files for a custom field-oriented control
 
 The goal is a compact, galvanically isolated motor controller that can be **daisy-chained** with other units over CAN and shared power. A PC GUI will show the Id/Iq currents and run position and impedance control across several drivers.
 
-> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The 70 × 70 mm PCB is fully routed (0 DRC errors, 0 unconnected) with ground pours; stitching vias are still to be added by hand. No firmware or GUI code has been written yet.
+> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The 70 × 68 mm PCB is fully routed (0 DRC errors, 0 unconnected) with ground pours; stitching vias are still to be added by hand. No firmware or GUI code has been written yet.
 
 ---
 
@@ -85,7 +85,7 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 |---|---|
 | ![Top side of the PCB](docs/images/board-top.png) | ![Bottom side of the PCB](docs/images/board-bottom.png) |
 
-- **70 × 70 mm, 4 copper layers**, with an M3 mounting hole in each corner.
+- **70 × 68 mm, 4 copper layers**, with an M3 mounting hole in each corner.
 - **Isolation:** an L-shaped 1.5 mm barrier with no copper on any layer. The isolators sit across it, right next to the gate driver.
 - **Inner layers are planes.** In1 is GND (logic side) and GNDPWR (power side). In2 is +3V3 (logic side) and +36V, which is only under the power stage. The rest of In2 on the power side is GNDPWR.
 - **Encoder at the centre of the bottom side**, facing the motor's magnet. The FETs and phase pads are along one edge.

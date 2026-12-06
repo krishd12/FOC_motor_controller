@@ -31,7 +31,7 @@ Checked and OK: the TIM1 complementary PWM pins, the SPI1/2/3 pin choices, the i
 
 ---
 
-## Layout v3 (70 × 70 mm)
+## Layout v3 (70 × 68 mm)
 
 ### Floor plan
 - The encoder U6 is at the exact centre of the board on the bottom side, which faces the magnet. M3 mounting holes are 3.5 mm in from each corner.
