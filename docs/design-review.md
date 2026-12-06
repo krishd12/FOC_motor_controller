@@ -1,6 +1,6 @@
 # Design review & layout notes
 
-This summarises the AI-assisted schematic review and layout v2 (December 2026). The full working notes, scripts and pre-edit backups are on the [`ai-revision`](https://github.com/krishd12/FOC_motor_controller/tree/ai-revision) branch, under `AI_revision/`.
+This summarises the AI-assisted schematic review and the current layout (December 2026). The full working notes, scripts and pre-edit backups are on the [`ai-revision`](https://github.com/krishd12/FOC_motor_controller/tree/ai-revision) branch, under `AI_revision/`.
 
 ---
 
@@ -23,7 +23,7 @@ These were checked with a netlist diff, which showed only these changes. ERC sho
 - [ ] **FB1/FB2 have no value.** Pick the ferrite bead the AMC131M03 datasheet recommends.
 - [ ] **Temperature sensing.** TH1 is on the logic-side ground, so it measures board temperature, not FET temperature. For FET temperature, put an NTC on the power side into AMC131M03 AIN2, which is unused.
 - [ ] **No DC-bus voltage sensing.** The same spare AMC131M03 input (AIN2P, pin 6) could read a resistor divider on the bus.
-- [ ] ISO7762 IND (U9 pin 5) is unused. Consider tying it to GND1.
+- [ ] ISO7762 channel A is unused (INA, U9 pin 2, and OUTA, pin 15, after the channel permutation below). Consider tying INA to GND1.
 - [ ] AS5047P: the datasheet suggests 100 nF on VDD **and** 1 µF on VDD3V3. Each pin has only 100 nF now.
 - [ ] DRV_EN relies on the DRV8320's internal pull-down. An external ~100k to GNDPWR would make it explicit.
 
@@ -31,7 +31,7 @@ Checked and OK: the TIM1 complementary PWM pins, the SPI1/2/3 pin choices, the i
 
 ---
 
-## Layout v2 (70 × 70 mm)
+## Layout v3 (70 × 70 mm)
 
 ### Floor plan
 - The encoder U6 is at the exact centre of the board on the bottom side, which faces the magnet. M3 mounting holes are 3.5 mm in from each corner.
@@ -48,15 +48,15 @@ Checked and OK: the TIM1 complementary PWM pins, the SPI1/2/3 pin choices, the i
 | In2.Cu | +3V3 plane | +36V_FUSED under the power stage, GNDPWR elsewhere |
 | B.Cu | signals + GND pour | VM, GNDPWR, shunt-sense (SLx) and switch-node (SHx) pours to the phase pads, GNDPWR pour elsewhere |
 
-The outer GND/GNDPWR pours have the lowest priority, so they only fill what the signals and power pours leave free. A 2.5 mm stitching-via grid ties them to In1 (46 GND, 121 GNDPWR). Rule `outer_2oz_minimums` in the `.kicad_dru` holds outer-layer tracks and clearances to 0.2 mm for 2 oz etching. Confirm the 2 oz 4-layer stack-up and its minimums with JLCPCB when you order.
+The outer GND/GNDPWR pours have the lowest priority, so they only fill what the signals and power pours leave free. The stitching-via grid that tied them to In1 was removed in v3 and is to be added by hand. Rule `outer_2oz_minimums` in the `.kicad_dru` holds outer-layer tracks and clearances to 0.2 mm for 2 oz etching. Confirm the 2 oz 4-layer stack-up and its minimums with JLCPCB when you order.
 
 ### Layout changes in this pass
 - **CAN:** J6 (in) and J11 (out) are on the left edge with U7's bus pins facing them. CANH/CANL run as a straight 0.2 mm / 0.25 mm-gap pair on F.Cu. CANL makes one short B.Cu hop near J11, and the J4 termination jumper sits right on the bus.
 - **Resonator:** Y1 is right under the MCU clock pins (OSC_IN/OSC_OUT a few mm long, 45° entries). The rule area `AI_Y1_KEEPOUT` removes every plane and pour on all four layers under it, as the resonator datasheet asks. Its GND goes through one short stub and via outside the keepout.
 - **MCU decoupling** moved to the bottom side, directly under U1, so the top side has room for clean fan-out.
-- **LEDs:** D2 (EN) and D4 (FAULT) are on the top edge with silk labels. "CAN IN"/"CAN OUT" and the LV/HV domain labels are on the silkscreen too.
-- **Stitching vias** in the power pours: high-side drain pours to the In2 VM plane, low-side GNDPWR pours to In1, and both DC-link strips. Plus the ground grid above.
-- **Gate drive:** all 11 gate-loop nets (GHx/SHx/GLx/SLx) run from U4 straight down through one via each into the bottom-side FETs. To make room, the cap columns beside U4 moved apart: C31/C10/C12 shifted 0.5/0.5/0.3 mm right and C33/C32/C11/C13 0.3 mm left.
+- **LEDs:** D2 (EN) is on the left edge and D4 (FAULT) is at the top right beside its driver Q1, both with silk labels. "CAN IN"/"CAN OUT" and the LV/HV domain labels are on the silkscreen too.
+- **Stitching vias:** the general GND/GNDPWR grid was removed in v3 (to be added by hand). Vias that carry current or join a pour to its plane were kept: the DC-link strips, the high-side drain pours to the In2 VM plane and the low-side GNDPWR pours to In1.
+- **Gate drive:** all 11 gate-loop nets (GHx/SHx/GLx/SLx) run from U4 straight down through one via each into the bottom-side FETs. To make room, the cap columns beside U4 moved apart. In v3, C32/C33 were re-placed further left so the charge-pump nets (CPL, CPH, VCP) run on F.Cu without crossings, and GHC drops to B.Cu just below Q8.
 
 ### Net classes
 | Class | Nets | Track / clearance |
@@ -75,7 +75,7 @@ The board is **fully routed: 0 DRC errors, 0 unconnected**. Stitching vias were 
 - **U9 (ISO7762) channels permuted:** A unused, B = CS, C = SCLK, D = MOSI (E/F unchanged).
 - **HV logic:** PWM runs on F.Cu from U8 to U4 crossing-free. DRV SPI goes through vias beside U9, then F.Cu into U4's top pins. DRV_EN runs from U5 along the bottom edge on B.Cu and up a free F.Cu column at x≈159. The MISO pull-up R24 sits beside the U9 vias; the FAULT pull-up and LED driver (R7, R8, Q1, R25, D4) sit on the outer side of the bundle.
 - **Moves:** U2 moved up 2.4 mm (its +36V_FUSED pin is now connected); C44/C45 moved to B.Cu under U8; C32/C33 re-placed for the charge pump; GHC uses B.Cu below Q8.
-- **Silkscreen:** the "FAULT" label is stale (D4 is now top-right, next to Q1).
+- **No 45° part rotation.** After the pin remap, the MCU fan-out to every peripheral and to the isolators runs without crossings, so rotating U1 or the isolators wasn't needed. A 45° LQFP-64 would also take more area and make the 0.5 mm-pitch fan-out harder.
 
 ### Gate-drive channel mapping (decided: option a)
 The DRV8320's gate pins leave the package in the order A (south edge), B (east edge, south), C (east edge, north). The FET column under it runs B / A / C from top to bottom, so the B and C gate bundles crossed. The driver's three channels are identical, so they're rotated instead of moving any parts or copper:

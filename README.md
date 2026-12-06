@@ -47,7 +47,7 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
    │   STM32F405RGT ◄─── SPI2 ───────────────────┘
    │     ├─ TIM1 complementary PWM → isolators → DRV8320S
    │     ├─ SPI3 → DRV8320S configuration (through ISO7762)
-   │     ├─ SPI3 → AS5047P magnetic encoder (board centre)
+   │     ├─ SPI1 → AS5047P magnetic encoder (board centre)
    │     ├─ CAN1 → SN65HVD230 → CAN bus (120 Ω termination jumper)
    │     ├─ ADC1 → NTC thermistor
    │     └─ USART6, SWD, BOOT0 jumper, reset button
@@ -71,7 +71,7 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 | MCU | STM32F405RGT7 (Cortex-M4F, LQFP-64) | Runs the FOC maths in hardware floating point |
 | Gate driver | TI DRV8320S | 3-phase gate driver, configured over SPI |
 | Power FETs | Vishay SiR182DP-T1-RE3 ×6 | 60 V N-channel, PowerPAK SO-8 |
-| Current sense | TI AMC131M03 + 1 mΩ 2512 shunts | Isolated 3-channel ΔΣ ADC. Two phases are measured; the third is calculated. The MCU drives its clock from MCO1 |
+| Current sense | TI AMC131M03 + 1 mΩ 2512 shunts | Isolated 3-channel ΔΣ ADC. Two phases are measured; the third is calculated. The MCU drives its clock from MCO2 |
 | Encoder | ams AS5047P | On-axis magnetic encoder at the centre of the board's bottom side |
 | CAN | TI SN65HVD230 | For daisy-chaining nodes |
 | Isolation | TI ISO7760F, ISO7762, optocoupler | ISO7760**F** outputs go low by default, so the FETs switch off if the logic side loses power |
@@ -101,7 +101,7 @@ The design review and the next layout decisions are in [`docs/design-review.md`]
 ## Roadmap
 
 1. Decide the open items in the [design review](docs/design-review.md)
-2. Route the PCB, pass DRC, generate fabrication files
+2. Add stitching vias, pass DRC, generate fabrication files
 3. Order boards, assemble, bring up power and logic
 4. Firmware: drivers for the peripherals → open-loop spin → closed current loop (Id/Iq) → velocity, position and impedance control
 5. CAN protocol for multiple daisy-chained nodes

@@ -1105,7 +1105,7 @@
 		(descr "LED SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "LED")
 		(property "Reference" "D4"
-			(at 0 -1.65 0)
+			(at -2.95 0 90)
 			(layer "F.SilkS")
 			(uuid "aa273507-0eb4-4edb-a71d-361ec4704ddd")
 			(effects
@@ -29699,22 +29699,22 @@
 			(justify left)
 		)
 	)
-	(gr_text "EN"
-		(at 119.6 110.4 0)
+	(gr_text "FAULT"
+		(at 169.5 74.75 0)
 		(layer "F.SilkS")
-		(uuid "61218043-c560-4242-b32f-02d11bd8e598")
+		(uuid "3807ce4f-cc7d-4fa0-b983-d7315c1f0693")
 		(effects
 			(font
-				(size 1 1)
+				(size 0.8 0.8)
 				(thickness 0.15)
 			)
 			(justify left)
 		)
 	)
-	(gr_text "FAULT"
-		(at 131.8 129.199999 0)
+	(gr_text "EN"
+		(at 119.6 110.4 0)
 		(layer "F.SilkS")
-		(uuid "3807ce4f-cc7d-4fa0-b983-d7315c1f0693")
+		(uuid "61218043-c560-4242-b32f-02d11bd8e598")
 		(effects
 			(font
 				(size 1 1)
