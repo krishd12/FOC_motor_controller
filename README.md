@@ -4,7 +4,7 @@ Hardware, firmware, test logs and data files for a custom field-oriented control
 
 The goal is a compact, galvanically isolated motor controller that can be **daisy-chained** with other units over CAN and shared power. A PC GUI will show the Id/Iq currents and run position and impedance control across several drivers.
 
-> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The 70 × 68 mm PCB is fully routed (0 DRC errors, 0 unconnected), with changes being made to the layout to account for higher current draw and proper isolation.
+> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The PCB has been re-laid out at 70 × 60 mm (layout v5) and is fully routed: 0 DRC errors, 0 unconnected, schematic parity clean, 0 ERC errors.
 
 ---
 
@@ -81,18 +81,20 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 
 ## PCB
 
+![3D view of the PCB](docs/images/board-iso.png)
+
 | Top | Bottom (motor side) |
 |---|---|
 | ![Top side of the PCB](docs/images/board-top.png) | ![Bottom side of the PCB](docs/images/board-bottom.png) |
 
-- **70 × 68 mm, 4 copper layers**, with an M3 mounting hole in each corner.
+- **70 × 60 mm, 4 copper layers** (layout v5, down from 70 × 68 mm), with an M3 mounting hole in each corner.
 - **Isolation:** an L-shaped 1.5 mm barrier with no copper on any layer. The isolators sit across it, right next to the gate driver.
 - **Inner layers are planes.** In1 is GND (logic side) and GNDPWR (power side). In2 is +3V3 (logic side) and +36V, which is only under the power stage. The rest of In2 on the power side is GNDPWR.
 - **+36V pass-through:** the unfused bus from J1 to J10 (for daisy-chaining) and to the fuse is a copper pour on F.Cu and In2. It runs between the DC-link caps and the phase pads, so the bottom-side phase pours stay whole.
-- **Silkscreen blocks:** each functional area on the top side (RESET, BOOT0, CAN BUS, SWD, UART, 3V3, PWM ISOLATOR, CURRENT SENSE, DRV ENABLE, GATE DRIVER, DC LINK, FAULT) has a box and a title. The header pins are labelled, and so are the phase outputs (A/B/C), VBUS IN/OUT and the isolation barrier.
-- **Encoder at the centre of the bottom side**, facing the motor's magnet. The FETs and phase pads are along one edge.
+- **Silkscreen blocks:** every functional area has a box with a knockout title. Top: SWD, UART, RESET, BOOT, NTC, 3V3 IN, CAN BUS, MCU, ISO DC/DC, DIGITAL ISOLATION, DRV ENABLE, CURRENT SENSE, ADC HV SUPPLY, FAULT, GATE DRIVER, DC LINK and BULK. Bottom: INVERTER, SHUNTS, SPI ISOLATOR, ENCODER and I-SENSE TP, plus a title block. The phase outputs (A/B/C), the polarity of J1/J10 and the LV/HV barrier are labelled. In the densest passive grids some reference designators are left off the silkscreen; they are still on the Fab layer.
+- **Encoder at the centre of the bottom side**, facing the motor's magnet, with the SPI isolator (U9) just above it. In v5 the encoder (U6) is rotated 180°, so the firmware's encoder angle offset must be calibrated for this board. The FETs and phase pads are along one edge.
 - **Net classes:** Power, Gate, Sense (differential pairs) and CAN. A custom DRC rule (`FOC_controller.kicad_dru`) stops logic traces from running through the power stage.
-- **Status:** fully routed, DRC 0 errors and 0 unconnected. Stitching vias are left to add by hand. Planned fab: JLCPCB 4-layer, 2 oz outer copper, ENIG.
+- **Status:** fully routed, DRC 0 errors and 0 unconnected, schematic parity clean. A sparse GND stitching grid is in the logic area; a denser grid can still be added by hand. Planned fab: JLCPCB 4-layer, 2 oz outer copper, ENIG.
 
 Open `hardware/FOC_controller.kicad_pro` in **KiCad 10**. Every non-standard part is in the project's own libraries ([`hardware/libraries/`](hardware/libraries/)), so no extra library setup is needed. The STM32CubeMX configuration is `firmware/FOC_Driver/FOC_Driver.ioc`.
 

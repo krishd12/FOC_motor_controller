@@ -31,7 +31,7 @@ Checked and OK: the TIM1 complementary PWM pins, the SPI1/2/3 pin choices, the i
 
 ---
 
-## Layout v3 (70 × 68 mm)
+## Layout (v3 → v5, now 70 × 60 mm)
 
 ### Floor plan
 - The encoder U6 is at the exact centre of the board on the bottom side, which faces the magnet. M3 mounting holes are 3.5 mm in from each corner.
@@ -65,6 +65,17 @@ The outer GND/GNDPWR pours have the lowest priority, so they only fill what the 
 - **Sense links:** the redundant SHx traces from the FET side to the phase pads were removed (they crossed the new +36V bus). U4's SHx pins still reach the switch nodes through their vias into the bottom-side phase pours.
 - **Top silkscreen:** boxed, titled blocks for every functional area, pin labels on the SWD/UART/BOOT0 headers, A/B/C phase labels, VBUS IN/OUT, and LV/HV and isolation-barrier labels. D2/R19 moved below the CAN block so it could be boxed.
 
+### Layout v5 changes (70 × 60 mm)
+- **Board shrunk from 70 × 68 to 70 × 60 mm** by removing the empty strip along the top edge. Topology, pinout and the isolation barrier are unchanged.
+- **Isolators:** U8 (ISO7760F, PWM) moved down onto the top side right beside the MCU, straddling the barrier. U9 (SPI isolator) is on the bottom side directly above the encoder.
+- **Encoder:** U6 is centred on the bottom side at the board centre and **rotated 180°** so its SPI pins face U9 without crossings. The magnet angle reading shifts by 180°, so the firmware's encoder offset must be calibrated on this board (it has to be calibrated per board anyway).
+- **LV passives** were packed into grid-aligned blocks on the top side (NTC, 3V3 IN, BOOT, DRV ENABLE, ADC HV SUPPLY, CURRENT SENSE). R21/R22 (encoder pull-ups) sit just below U6 on the bottom side.
+- **U8 decoupling:** C42 (VCC1) is about 6 mm from U8's VCC1 pin, at the edge of the DIGITAL ISOLATION block. It connects through the +3V3 (In2) and GND (In1) planes, which have very low impedance over that distance.
+- **Gate inputs:** INHA_ISO and INLB_ISO were rerouted around the new U8/U6 positions. INLA_ISO runs on In2 for about 11 mm, which cuts a thin slot in the +3V3 plane. Check that no fast signal on F.Cu crosses over that slot.
+- **HV side:** the DC-link column (C4–C9), the gate driver block and the phase outputs B/A/C are on one evenly spaced grid. The six FETs and two shunts form straight columns on the bottom side.
+- **Silkscreen:** every block has a box with a knockout (reversed-out) title on both sides, dashed LV/HV barrier lines with labels, and a title block on the bottom. Reference designators that had no room in the densest grids (C18, C21, C25, D2, FB1, FB2, R1, R2, R3, R5, R10, R17, R20) are only on the Fab layer.
+- **Clean-up:** GND islands without a connection were stitched to In1, and leftover zero-length and dead-end track stubs were removed.
+
 ### Net classes
 | Class | Nets | Track / clearance |
 |---|---|---|
@@ -76,7 +87,7 @@ The outer GND/GNDPWR pours have the lowest priority, so they only fill what the 
 The custom rule `signals_out_of_power_stage` in `FOC_controller.kicad_dru` reports any Default-class track or via on B.Cu inside the power-stage area as a DRC error. The minimum drill size is set to 0.25 mm for the sense vias, so check this against your fab's minimum.
 
 ### Routing status
-The board is **fully routed: 0 DRC errors, 0 unconnected**. Stitching vias were removed and are to be added by hand.
+Layout v5 is **fully routed: 0 DRC errors, 0 unconnected, 0 schematic parity issues**, and the schematic passes ERC with 0 errors. There is a sparse GND stitching grid in the logic area; a denser grid along the barrier and board edges can still be added by hand.
 
 - **MCU pin remap** (net names unchanged, `.ioc` updated): PWM on TIM1 (CH1/CH1N = phase B on PA8/PB13, CH2/CH2N = phase A on PA9/PB14, CH3/CH3N = phase C on PA10/PB15); DRV8320 on SPI3 (PC10/PB4/PC12, CS PA15, FAULT PB5 on EXTI5 falling, EN PB6); AMC131M03 on SPI2 (PB10/PC2/PC3, CS PC1, DRDY PA2, SYNC PA3) clocked by MCO2 (PC9, HSE 8 MHz); AS5047P on SPI1 (PA5/PA6/PA7, CS PA4); CAN1 PB8/PB9; UART header on USART6 (PC6/PC7); T_SENSE on ADC1_IN15 (PC5).
 - **U9 (ISO7762) channels permuted:** A unused, B = CS, C = SCLK, D = MOSI (E/F unchanged).
