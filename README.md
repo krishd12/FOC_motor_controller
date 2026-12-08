@@ -4,7 +4,7 @@ Hardware, firmware, test logs and data files for a custom field-oriented control
 
 The goal is a compact, galvanically isolated motor controller that can be **daisy-chained** with other units over CAN and shared power. A PC GUI will show the Id/Iq currents and run position and impedance control across several drivers.
 
-> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The PCB has been re-laid out at 70 × 60 mm (layout v5) and is fully routed: 0 DRC errors, 0 unconnected, schematic parity clean, 0 ERC errors.
+> **Status (December 2026):** The schematic has been through a design review and the STM32 pin configuration (`.ioc`) is in place. The schematic passes ERC with 0 errors. The PCB layout is in the works.
 
 ---
 
@@ -68,13 +68,9 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 
 ## PCB
 
-![3D view of the PCB](docs/images/board-iso.png)
+> **The PCB layout is in the works.** The board file and renders have been taken out of the repo while the layout is redone, and will be added back once it is finished.
 
-| Top | Bottom (motor side) |
-|---|---|
-| ![Top side of the PCB](docs/images/board-top.png) | ![Bottom side of the PCB](docs/images/board-bottom.png) |
-
-Open `hardware/FOC_controller.kicad_pro` in **KiCad 10**. Every non-standard part is in the project's own libraries ([`hardware/libraries/`](hardware/libraries/)), so no extra library setup is needed. The STM32CubeMX configuration is `firmware/FOC_Driver/FOC_Driver.ioc`.
+Open `hardware/FOC_controller.kicad_pro` in **KiCad 10** to view the schematic. Every non-standard part is in the project's own libraries ([`hardware/libraries/`](hardware/libraries/)), so no extra library setup is needed. The STM32CubeMX configuration is `firmware/FOC_Driver/FOC_Driver.ioc`.
 
 The design review and the next layout decisions are in [`docs/design-review.md`](docs/design-review.md).
 
@@ -83,7 +79,7 @@ The design review and the next layout decisions are in [`docs/design-review.md`]
 ## Roadmap/Next Steps
 
 1. Decide the open items in the [design review](docs/design-review.md)
-2. Add stitching vias, pass DRC, generate fabrication files
+2. Finish the PCB layout, pass DRC, generate fabrication files
 3. Order boards, assemble, bring up power and logic
 4. Firmware: drivers for the peripherals → open-loop spin → closed current loop (Id/Iq) → velocity, position and impedance control
 5. CAN protocol for multiple daisy-chained nodes
