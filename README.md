@@ -64,19 +64,6 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 | MCU | `mcu.kicad_sch` | STM32F405RGT7, 8 MHz ceramic resonator, SWD/UART/BOOT0 headers, reset button, NTC thermistor |
 | CAN + Magnetic Encoder | `can_encoder.kicad_sch` | SN65HVD230 CAN transceiver with a jumper for the 120 Ω termination, AS5047P 14-bit magnetic encoder |
 
-### Key parts
-
-| Function | Part | Notes |
-|---|---|---|
-| MCU | STM32F405RGT7 (Cortex-M4F, LQFP-64) | Runs the FOC maths in hardware floating point |
-| Gate driver | TI DRV8320S | 3-phase gate driver, configured over SPI |
-| Power FETs | Vishay SiR182DP-T1-RE3 ×6 | 60 V N-channel, PowerPAK SO-8 |
-| Current sense | TI AMC131M03 + 1 mΩ 2512 shunts | Isolated 3-channel ΔΣ ADC. Two phases are measured; the third is calculated. The MCU drives its clock from MCO2 |
-| Encoder | ams AS5047P | On-axis magnetic encoder at the centre of the board's bottom side |
-| CAN | TI SN65HVD230 | For daisy-chaining nodes |
-| Isolation | TI ISO7760F, ISO7762, optocoupler | ISO7760**F** outputs go low by default, so the FETs switch off if the logic side loses power |
-| Isolated supply | XP Power ITP0348S3V3 | Powers the logic domain from the 36 V bus |
-
 ---
 
 ## PCB
@@ -87,22 +74,13 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 |---|---|
 | ![Top side of the PCB](docs/images/board-top.png) | ![Bottom side of the PCB](docs/images/board-bottom.png) |
 
-- **70 × 60 mm, 4 copper layers** (layout v5, down from 70 × 68 mm), with an M3 mounting hole in each corner.
-- **Isolation:** an L-shaped 1.5 mm barrier with no copper on any layer. The isolators sit across it, right next to the gate driver.
-- **Inner layers are planes.** In1 is GND (logic side) and GNDPWR (power side). In2 is +3V3 (logic side) and +36V, which is only under the power stage. The rest of In2 on the power side is GNDPWR.
-- **+36V pass-through:** the unfused bus from J1 to J10 (for daisy-chaining) and to the fuse is a copper pour on F.Cu and In2. It runs between the DC-link caps and the phase pads, so the bottom-side phase pours stay whole.
-- **Silkscreen blocks:** every functional area has a box with a knockout title. Top: SWD, UART, RESET, BOOT, NTC, 3V3 IN, CAN BUS, MCU, ISO DC/DC, DIGITAL ISOLATION, DRV ENABLE, CURRENT SENSE, ADC HV SUPPLY, FAULT, GATE DRIVER, DC LINK and BULK. Bottom: INVERTER, SHUNTS, SPI ISOLATOR, ENCODER and I-SENSE TP, plus a title block. The phase outputs (A/B/C), the polarity of J1/J10 and the LV/HV barrier are labelled. In the densest passive grids some reference designators are left off the silkscreen; they are still on the Fab layer.
-- **Encoder at the centre of the bottom side**, facing the motor's magnet, with the SPI isolator (U9) just above it. In v5 the encoder (U6) is rotated 180°, so the firmware's encoder angle offset must be calibrated for this board. The FETs and phase pads are along one edge.
-- **Net classes:** Power, Gate, Sense (differential pairs) and CAN. A custom DRC rule (`FOC_controller.kicad_dru`) stops logic traces from running through the power stage.
-- **Status:** fully routed, DRC 0 errors and 0 unconnected, schematic parity clean. A sparse GND stitching grid is in the logic area; a denser grid can still be added by hand. Planned fab: JLCPCB 4-layer, 2 oz outer copper, ENIG.
-
 Open `hardware/FOC_controller.kicad_pro` in **KiCad 10**. Every non-standard part is in the project's own libraries ([`hardware/libraries/`](hardware/libraries/)), so no extra library setup is needed. The STM32CubeMX configuration is `firmware/FOC_Driver/FOC_Driver.ioc`.
 
-The design review and the next layout decisions are in [`docs/design-review.md`](docs/design-review.md). The AI-assisted revision that produced this layout is archived as-is on the [`ai-revision`](https://github.com/krishd12/FOC_motor_controller/tree/ai-revision) branch, along with its scripts and pre-edit backups.
+The design review and the next layout decisions are in [`docs/design-review.md`](docs/design-review.md).
 
 ---
 
-## Roadmap
+## Roadmap/Next Steps
 
 1. Decide the open items in the [design review](docs/design-review.md)
 2. Add stitching vias, pass DRC, generate fabrication files
