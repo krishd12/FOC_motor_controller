@@ -72,16 +72,12 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 
 Open `hardware/FOC_controller.kicad_pro` in **KiCad 10** to view the schematic. Every non-standard part is in the project's own libraries ([`hardware/libraries/`](hardware/libraries/)), so no extra library setup is needed. The STM32CubeMX configuration is `firmware/FOC_Driver/FOC_Driver.ioc`.
 
-The schematic design review is in [`docs/design-review.md`](docs/design-review.md).
-
 ---
 
 ## Roadmap/Next Steps
-
-1. Decide the open items in the [design review](docs/design-review.md)
-2. Finish the PCB layout, pass DRC, generate fabrication files
-3. Order boards, assemble, bring up power and logic
-4. Firmware: drivers for the peripherals → open-loop spin → closed current loop (Id/Iq) → velocity, position and impedance control
-5. CAN protocol for multiple daisy-chained nodes
-6. GUI for live Id/Iq plots and multi-axis position/impedance commands
-7. Test logs and characterisation data
+1. Finish the PCB layout, pass DRC, generate fabrication files
+2. Order boards, assemble, bring up power and logic
+3. Firmware: drivers for the peripherals → open-loop spin → closed current loop (Id/Iq) → velocity, position and impedance control
+4. CAN protocol for multiple daisy-chained nodes
+5. GUI for live Id/Iq plots and multi-axis position/impedance commands
+6. Test logs and characterisation data
