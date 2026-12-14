@@ -1,0 +1,14 @@
+(version 1)
+# --- AI layout rules -------------------------------------------------------
+# Differential pairs (CANH/CANL, *_SENSE_H/_L) are hand-routed as coupled pairs (0.2 mm / 0.25 mm gap).
+# KiCad only recognises pairs named +/- or P/N, so pair rules here would be no-ops.
+# Isolation: 3 mm barrier is also a rule area (AI_ISOLATION_BARRIER); this keeps any GND/GNDPWR copper apart
+(rule "lv_hv_spacing"
+  (condition "A.NetName == 'GND' && B.NetName == 'GNDPWR'")
+  (constraint clearance (min 3.0mm)))
+
+# JLCPCB 4-layer, 2 oz outer copper: keep outer-layer tracks and gaps at or above 0.2 mm.
+(rule "outer_2oz_minimums"
+  (layer outer)
+  (constraint track_width (min 0.2mm))
+  (constraint clearance (min 0.2mm)))

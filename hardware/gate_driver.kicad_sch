@@ -3501,12 +3501,6 @@
 		(uuid "21ced632-a1d2-4890-a6d6-2d513ecb3be0")
 	)
 	(junction
-		(at 116.84 140.97)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "248bdb3e-d711-47cf-a29e-8e17d6fc9524")
-	)
-	(junction
 		(at 195.58 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3523,12 +3517,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "47d7faed-e5c2-4739-9f3e-4bc50a2a22c6")
-	)
-	(junction
-		(at 125.73 138.43)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5775e1ae-0f45-4881-9bb4-124ad4a6653a")
 	)
 	(junction
 		(at 105.41 124.46)
@@ -3571,17 +3559,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d47fa5a3-be7a-4658-b095-ab22f1d4d289")
-	)
-	(hierarchical_label "DRV_CS_ISO"
-		(shape input)
-		(at 69.85 127 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a1e45327-79ba-4e5a-8462-88149662bd03")
 	)
 	(no_connect
 		(at 80.01 128.27)
@@ -3673,6 +3650,16 @@
 	)
 	(wire
 		(pts
+			(xy 102.87 140.97) (xy 104.14 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d11b51a-181c-41f6-8a46-884aae8b6da0")
+	)
+	(wire
+		(pts
 			(xy 78.74 124.46) (xy 80.01 124.46)
 		)
 		(stroke
@@ -3743,13 +3730,13 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 135.89) (xy 104.14 135.89)
+			(xy 102.87 138.43) (xy 104.14 138.43)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2b9d3b1c-8de2-4a4a-9cb4-f34ee599acd6")
+		(uuid "2a139a12-c4aa-468b-8df6-f674f6222b9e")
 	)
 	(wire
 		(pts
@@ -3800,16 +3787,6 @@
 			(type default)
 		)
 		(uuid "37af45e5-b762-4d14-b4c9-1755fc9a5513")
-	)
-	(wire
-		(pts
-			(xy 69.85 133.35) (xy 80.01 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "38b97b7c-e980-4008-a129-5ebecc156353")
 	)
 	(wire
 		(pts
@@ -4183,6 +4160,16 @@
 	)
 	(wire
 		(pts
+			(xy 102.87 133.35) (xy 104.14 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ba2cff4-72ec-47f0-bcbb-233bbbc36d3a")
+	)
+	(wire
+		(pts
 			(xy 78.74 144.78) (xy 80.01 144.78)
 		)
 		(stroke
@@ -4230,16 +4217,6 @@
 			(type default)
 		)
 		(uuid "8102c9e0-2cb4-49e4-9c22-c04a1672905d")
-	)
-	(wire
-		(pts
-			(xy 102.87 133.35) (xy 104.14 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81a14b41-d164-40f5-8cc8-0ff3a7d0b0ea")
 	)
 	(wire
 		(pts
@@ -4373,16 +4350,6 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 138.43) (xy 125.73 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a0009cef-3f5d-4250-9bb1-92431b0cab82")
-	)
-	(wire
-		(pts
 			(xy 102.87 44.45) (xy 104.14 44.45)
 		)
 		(stroke
@@ -4393,7 +4360,7 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 133.35) (xy 69.85 133.35)
+			(xy 64.77 133.35) (xy 80.01 133.35)
 		)
 		(stroke
 			(width 0)
@@ -4453,16 +4420,6 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 140.97) (xy 116.84 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ab699e5c-32b9-4649-82c2-4b7f6481b3c4")
-	)
-	(wire
-		(pts
 			(xy 195.58 57.15) (xy 195.58 58.42)
 		)
 		(stroke
@@ -4490,16 +4447,6 @@
 			(type default)
 		)
 		(uuid "b3e8cc4d-3b03-46cb-9ec3-b41f875695b8")
-	)
-	(wire
-		(pts
-			(xy 102.87 130.81) (xy 104.14 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b435d6d7-0880-45e7-9c69-ef3b0ac4069f")
 	)
 	(wire
 		(pts
@@ -4653,6 +4600,16 @@
 	)
 	(wire
 		(pts
+			(xy 102.87 135.89) (xy 104.14 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf5b75c1-0054-452a-8d87-ad64893fe917")
+	)
+	(wire
+		(pts
 			(xy 251.46 127) (xy 251.46 132.08)
 		)
 		(stroke
@@ -4680,6 +4637,16 @@
 			(type default)
 		)
 		(uuid "d265e5e4-188e-4844-b879-9abdeef245cc")
+	)
+	(wire
+		(pts
+			(xy 102.87 130.81) (xy 104.14 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d99fca40-3500-4749-a2a4-8aa313ef0ff2")
 	)
 	(wire
 		(pts
@@ -5877,7 +5844,17 @@
 		(uuid "1f596923-f121-4803-971c-073418fe4c8a")
 	)
 	(label "DRV_MOSI"
-		(at 104.14 135.89 0)
+		(at 104.14 130.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "25335152-b12e-4631-a5a1-fcf80f5516df")
+	)
+	(label "DRV_MISO"
+		(at 104.14 140.97 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6046,6 +6023,16 @@
 		)
 		(uuid "d5a99fc9-3659-4eb9-979e-bdb181d70d74")
 	)
+	(label "DRV_SCLK"
+		(at 104.14 133.35 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ed992047-2c2b-4648-8ce8-b8120b7dcd9d")
+	)
 	(label "INHB"
 		(at 104.14 46.99 0)
 		(effects
@@ -6066,8 +6053,8 @@
 		)
 		(uuid "f44ecb0a-6ecd-4792-9b2d-652591200599")
 	)
-	(label "DRV_SCLK"
-		(at 104.14 133.35 0)
+	(label "DRV_FAULT"
+		(at 104.14 138.43 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6077,7 +6064,7 @@
 		(uuid "fad6c7d7-8049-4577-a0c1-a88e3c46d950")
 	)
 	(label "DRV_CS"
-		(at 104.14 130.81 0)
+		(at 104.14 135.89 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6138,7 +6125,7 @@
 		)
 		(uuid "0c4f5123-b68d-451e-999a-d029f1fdc610")
 	)
-	(hierarchical_label "DRV_FAULT_ISO"
+	(hierarchical_label "DRV_MISO_ISO"
 		(shape output)
 		(at 64.77 140.97 180)
 		(effects
@@ -6237,7 +6224,7 @@
 		)
 		(uuid "8a3bea6f-6db9-4fab-bd34-ef892115b0e2")
 	)
-	(hierarchical_label "DRV_MOSI_ISO"
+	(hierarchical_label "DRV_CS_ISO"
 		(shape input)
 		(at 64.77 135.89 180)
 		(effects
@@ -6282,6 +6269,17 @@
 		(uuid "90cbba81-b241-47a2-8d32-806992e7db5e")
 	)
 	(hierarchical_label "DRV_CS_ISO"
+		(shape input)
+		(at 69.85 127 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a1e45327-79ba-4e5a-8462-88149662bd03")
+	)
+	(hierarchical_label "DRV_MOSI_ISO"
 		(shape input)
 		(at 64.77 130.81 180)
 		(effects
@@ -6369,7 +6367,7 @@
 		)
 		(uuid "d34e022b-0768-4f21-a4ab-9b3dc9e56b5c")
 	)
-	(hierarchical_label "DRV_MISO_ISO"
+	(hierarchical_label "DRV_FAULT_ISO"
 		(shape output)
 		(at 64.77 138.43 180)
 		(effects
@@ -6629,7 +6627,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 195.58 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -8647,7 +8645,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 182.88 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -9363,7 +9361,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 195.58 54.61 0)
 			(hide yes)
 			(show_name no)

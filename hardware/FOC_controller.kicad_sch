@@ -223,16 +223,6 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 109.22) (xy 182.88 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6b487a88-147a-4909-b4c1-905e005129ec")
-	)
-	(wire
-		(pts
 			(xy 139.7 114.3) (xy 182.88 114.3)
 		)
 		(stroke
@@ -253,26 +243,6 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 111.76) (xy 182.88 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "713f03d6-9943-45fd-9f93-37f0d47f875e")
-	)
-	(wire
-		(pts
-			(xy 139.7 124.46) (xy 182.88 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7cfa3a9e-8eba-4076-9087-6e5a1fffb169")
-	)
-	(wire
-		(pts
 			(xy 176.53 69.85) (xy 182.88 69.85)
 		)
 		(stroke
@@ -290,16 +260,6 @@
 			(type default)
 		)
 		(uuid "9590a2f1-476e-4dfa-bd42-32502a8466ac")
-	)
-	(wire
-		(pts
-			(xy 139.7 119.38) (xy 182.88 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9dc41eeb-85a8-4e67-a50b-e6a43bab1704")
 	)
 	(wire
 		(pts
@@ -459,17 +419,7 @@
 				(justify left top)
 			)
 		)
-		(pin "AMC_CLKIN" input
-			(at 182.88 124.46 180)
-			(uuid "b6a630ec-e5b1-4f25-a560-227683329505")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "AMC_CS" input
+		(pin "ISENSE_A" output
 			(at 182.88 121.92 180)
 			(uuid "cfc1b244-dee7-4c6f-b00a-5a8d7bfa6679")
 			(effects
@@ -479,17 +429,7 @@
 				(justify left)
 			)
 		)
-		(pin "AMC_DRDY" output
-			(at 182.88 119.38 180)
-			(uuid "4328ebef-0c6d-4517-9ab7-ad2bfcb8ec03")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "AMC_MISO" output
+		(pin "ISENSE_B" output
 			(at 182.88 116.84 180)
 			(uuid "5af187d9-147e-4adf-93b3-7c2b6ee8ff6b")
 			(effects
@@ -499,29 +439,9 @@
 				(justify left)
 			)
 		)
-		(pin "AMC_MOSI" input
+		(pin "ISENSE_C" output
 			(at 182.88 114.3 180)
 			(uuid "a7ff929a-5007-4b4a-b76c-3a6835ba4ac1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "AMC_SCLK" input
-			(at 182.88 111.76 180)
-			(uuid "384c7a5a-aa64-4ccf-b85f-0e826f8fa0ed")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "AMC_SYNC_RESET" input
-			(at 182.88 109.22 180)
-			(uuid "ac62a2e8-cf0e-442c-ba80-28a9d4298a0c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1164,17 +1084,7 @@
 				(justify left top)
 			)
 		)
-		(pin "AMC_CLKIN" output
-			(at 139.7 124.46 0)
-			(uuid "594e2127-e4f1-41c3-8bf6-2532f81413ab")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "AMC_CS" output
+		(pin "ISENSE_A" input
 			(at 139.7 121.92 0)
 			(uuid "b75bfa9f-2092-437b-9b71-daa5d40b97a6")
 			(effects
@@ -1184,17 +1094,7 @@
 				(justify right)
 			)
 		)
-		(pin "AMC_DRDY" output
-			(at 139.7 119.38 0)
-			(uuid "a4c391a8-dc6e-4f1e-802e-fa31cf449041")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "AMC_MISO" output
+		(pin "ISENSE_B" input
 			(at 139.7 116.84 0)
 			(uuid "32327dee-f74e-41cf-af89-bc5d167db87b")
 			(effects
@@ -1204,29 +1104,9 @@
 				(justify right)
 			)
 		)
-		(pin "AMC_MOSI" input
+		(pin "ISENSE_C" input
 			(at 139.7 114.3 0)
 			(uuid "4e6e5309-781d-4ca5-a023-1e5097bd22df")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "AMC_SCK" input
-			(at 139.7 111.76 0)
-			(uuid "72746dbf-8d1c-4e7a-b0f9-ed06616c64bd")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(pin "AMC_SYNC_RESET" output
-			(at 139.7 109.22 0)
-			(uuid "c43df644-7c1b-417e-bd72-0083389751af")
 			(effects
 				(font
 					(size 1.27 1.27)

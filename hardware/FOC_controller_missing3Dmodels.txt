@@ -1,0 +1,12 @@
+### Missing 3D models - created on 2026-12-14 00:47
+### Printed by checking_3D_models plugin
+Board file: C:\FOC_controller\FOC_motor_controller\hardware\FOC_controller.kicad_pcb
+3D missing models written to:
+C:\FOC_controller\FOC_motor_controller\hardware\FOC_controller_missing3Dmodels.txt
+-------
+('L1', 'C:\\Program Files\\KiCad\\10.0\\share\\kicad\\3dmodels\\Inductor_SMD.3dshapes\\L_Vishay_IFSC-1515AH_4x4x1.8mm.step')
+('U1', '${KICAD9_3DMODEL_DIR}/Package_QFP.3dshapes/LQFP-64_10x10mm_P0.5mm.step')
+('SW1', 'C:\\Program Files\\KiCad\\10.0\\share\\kicad\\3dmodels\\Button_Switch_SMD.3dshapes\\SW_Push_1P1T_XKB_TS-1187A.step')
+-------
+NUM of 3D missing models:3
+checked extensions ['.stp', '.step', '.stpZ']

@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.0,
-          "height": 3.81,
-          "width": 3.91
+          "drill": 1.2,
+          "height": 2.4,
+          "width": 2.4
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -60,10 +60,10 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.3,
+          "min_clearance": 0.0,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 3,
+          "pad_connection": 2,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
@@ -400,7 +400,7 @@
       },
       {
         "activeLayer": -2,
-        "flipBoard": true,
+        "flipBoard": false,
         "layers": [
           2,
           7,
@@ -414,7 +414,41 @@
           "vias",
           "footprint_text",
           "footprint_anchors",
-          "ratsnest",
+          "grid",
+          "footprints_front",
+          "footprints_back",
+          "footprint_values",
+          "footprint_references",
+          "tracks",
+          "drc_errors",
+          "drawing_sheet",
+          "bitmaps",
+          "pads",
+          "zones",
+          "drc_warnings",
+          "drc_exclusions",
+          "locked_item_shadows",
+          "conflict_shadows",
+          "shapes"
+        ]
+      },
+      {
+        "activeLayer": -2,
+        "flipBoard": false,
+        "layers": [
+          0,
+          1,
+          5,
+          9,
+          13,
+          25,
+          31
+        ],
+        "name": "Less clutter front",
+        "renderLayers": [
+          "vias",
+          "footprint_text",
+          "footprint_anchors",
           "grid",
           "footprints_front",
           "footprints_back",
@@ -760,7 +794,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.4,
+        "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -779,7 +813,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 1.0,
+        "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4,
@@ -825,87 +859,31 @@
       },
       {
         "netclass": "Power",
-        "pattern": "/3-Phase Inverter/SHA"
+        "pattern": "*/SH?"
       },
       {
         "netclass": "Power",
-        "pattern": "/3-Phase Inverter/SHB"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/3-Phase Inverter/SHC"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/3-Phase Inverter/SLA"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/3-Phase Inverter/SLC"
+        "pattern": "*/SL?"
       },
       {
         "netclass": "Gate",
-        "pattern": "/3-Phase Inverter/GHA"
+        "pattern": "*/GH?"
       },
       {
         "netclass": "Gate",
-        "pattern": "/3-Phase Inverter/GLA"
-      },
-      {
-        "netclass": "Gate",
-        "pattern": "/3-Phase Inverter/GHB"
-      },
-      {
-        "netclass": "Gate",
-        "pattern": "/3-Phase Inverter/GLB"
-      },
-      {
-        "netclass": "Gate",
-        "pattern": "/3-Phase Inverter/GHC"
-      },
-      {
-        "netclass": "Gate",
-        "pattern": "/3-Phase Inverter/GLC"
+        "pattern": "*/GL?"
       },
       {
         "netclass": "Sense",
-        "pattern": "/3-Phase Inverter/A_SENSE_H_RAW"
-      },
-      {
-        "netclass": "Sense",
-        "pattern": "/3-Phase Inverter/A_SENSE_L_RAW"
-      },
-      {
-        "netclass": "Sense",
-        "pattern": "/3-Phase Inverter/C_SENSE_H_RAW"
-      },
-      {
-        "netclass": "Sense",
-        "pattern": "/3-Phase Inverter/C_SENSE_L_RAW"
-      },
-      {
-        "netclass": "Sense",
-        "pattern": "/3-Phase Inverter/A_SENSE_H"
-      },
-      {
-        "netclass": "Sense",
-        "pattern": "/3-Phase Inverter/A_SENSE_L"
-      },
-      {
-        "netclass": "Sense",
-        "pattern": "/3-Phase Inverter/C_SENSE_H"
-      },
-      {
-        "netclass": "Sense",
-        "pattern": "/3-Phase Inverter/C_SENSE_L"
+        "pattern": "*/?_SENSE_*"
       },
       {
         "netclass": "CAN",
-        "pattern": "/CAN + Magnetic Encoder/CANH"
+        "pattern": "*/CANH"
       },
       {
         "netclass": "CAN",
-        "pattern": "/CAN + Magnetic Encoder/CANL"
+        "pattern": "*/CANL"
       }
     ]
   },
@@ -1049,7 +1027,7 @@
         "uuid": "eb39bb60-e016-4310-b4a2-3b3ed9adc75b"
       }
     ],
-    "used_designators": "#PWR64-65,R28,J8-11",
+    "used_designators": "#PWR64-65,#PWR68-69,#PWR184-185,J8-13,R28,R33-34,C47",
     "variants": []
   },
   "sheets": [
