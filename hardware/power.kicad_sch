@@ -2903,6 +2903,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 220.98 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 220.98 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15850"
+			(at 220.98 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "40b2700d-9e34-49ce-a569-5ecaa04e2157")
 		)
@@ -2973,6 +3006,39 @@
 			)
 		)
 		(property "Description" "Isolated DC/DC, 18-75V input, 3.3V 700mA output; SF_ITP 11-Nov-2025 pinout"
+			(at 198.12 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "XP Power"
+			(at 198.12 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ITP0348S3V3"
+			(at 198.12 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6280575"
 			(at 198.12 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -3063,6 +3129,39 @@
 			)
 		)
 		(property "Description" "Bulk DC-link cap: Panasonic EEH-ZU1J101P hybrid polymer, 100uF 63V, 12 mOhm, SMD 10x12.5"
+			(at 171.45 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Panasonic"
+			(at 171.45 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "EEH-ZU1J101P"
+			(at 171.45 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6843595"
 			(at 171.45 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -3620,6 +3719,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Bourns"
+			(at 154.94 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SF-1206HH1000R-2"
+			(at 154.94 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C24236169"
+			(at 154.94 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "5ee3865c-f52a-42e8-a2ab-51a757c61614")
 		)
@@ -3691,6 +3823,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 60.96 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "TDK"
+			(at 60.96 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X6S2A106K160AC"
+			(at 60.96 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6872041"
 			(at 60.96 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -3782,6 +3947,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "TDK"
+			(at 72.39 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X6S2A106K160AC"
+			(at 72.39 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6872041"
+			(at 72.39 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "760e5adb-658a-41f3-8a4f-f48aaf4ac5d5")
 		)
@@ -3853,6 +4051,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 83.82 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "TDK"
+			(at 83.82 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X6S2A106K160AC"
+			(at 83.82 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6872041"
 			(at 83.82 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -4056,7 +4287,7 @@
 				)
 			)
 		)
-		(property "Value" "SMBJ48CA"
+		(property "Value" "1.5SMBJ36CA"
 			(at 137.16 67.056 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4100,7 +4331,7 @@
 				)
 			)
 		)
-		(property "MF" "Taiwan Semiconductor Corporation"
+		(property "MF" "Bourns"
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4112,7 +4343,7 @@
 				(justify bottom)
 			)
 		)
-		(property "MAXIMUM_PACKAGE_HEIGHT" "2.65 mm"
+		(property "MAXIMUM_PACKAGE_HEIGHT" ""
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4124,7 +4355,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Package" "SMB Taiwan Semiconductor"
+		(property "Package" "SMB (DO-214AA)"
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4136,7 +4367,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Price" "None"
+		(property "Price" ""
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4148,7 +4379,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Check_prices" "https://www.snapeda.com/parts/SMBJ48CA/taiwan/view-part/?ref=eda"
+		(property "Check_prices" ""
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4160,7 +4391,7 @@
 				(justify bottom)
 			)
 		)
-		(property "STANDARD" "IPC-7351B"
+		(property "STANDARD" ""
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4172,7 +4403,7 @@
 				(justify bottom)
 			)
 		)
-		(property "PARTREV" "I2102"
+		(property "PARTREV" ""
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4184,7 +4415,7 @@
 				(justify bottom)
 			)
 		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/SMBJ48CA/taiwan/view-part/?ref=snap"
+		(property "SnapEDA_Link" ""
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4196,7 +4427,7 @@
 				(justify bottom)
 			)
 		)
-		(property "MP" "SMBJ48CA"
+		(property "MP" "1.5SMBJ36CA"
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4208,7 +4439,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Description_1" "600W, 48V, Bidirectional, TVS"
+		(property "Description_1" "1500W, 36V, Bidirectional, TVS"
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4220,7 +4451,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Availability" "In Stock"
+		(property "Availability" ""
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4232,7 +4463,7 @@
 				(justify bottom)
 			)
 		)
-		(property "MANUFACTURER" "Taiwan Semiconductor"
+		(property "MANUFACTURER" "Bourns"
 			(at 137.16 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4242,6 +4473,28 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "MPN" "1.5SMBJ36CA"
+			(at 137.16 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3700435"
+			(at 137.16 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "1"
@@ -4392,6 +4645,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 95.25 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "TDK"
+			(at 95.25 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X6S2A106K160AC"
+			(at 95.25 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6872041"
 			(at 95.25 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -4639,6 +4925,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "STMicroelectronics"
+			(at 185.42 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SM2T3V3A"
+			(at 185.42 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C970557"
+			(at 185.42 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "261d1741-b2fb-4f4e-bd24-efcfc177bc10")
 		)
@@ -4787,6 +5106,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 119.38 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "TDK"
+			(at 119.38 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X6S2A106K160AC"
+			(at 119.38 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6872041"
 			(at 119.38 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -5034,6 +5386,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Bourns"
+			(at 214.63 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SF-0603S040-2"
+			(at 214.63 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1972655"
+			(at 214.63 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "ec0ed4b5-385a-4861-9ce3-c9eabc66827e")
 		)
@@ -5115,6 +5500,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "TDK"
+			(at 106.68 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X6S2A106K160AC"
+			(at 106.68 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6872041"
+			(at 106.68 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e64ded64-89ed-4f1a-a8d4-2814b5c44619")
 		)
@@ -5186,6 +5604,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 130.81 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "TDK"
+			(at 130.81 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C3216X6S2A106K160AC"
+			(at 130.81 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6872041"
 			(at 130.81 116.84 0)
 			(hide yes)
 			(show_name no)

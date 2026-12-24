@@ -3697,6 +3697,16 @@
 	)
 	(wire
 		(pts
+			(xy 393.7 99.06) (xy 393.7 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a7f61f8-c123-4417-9ac6-e08c4683f3d1")
+	)
+	(wire
+		(pts
 			(xy 173.99 77.3205) (xy 173.99 77.47)
 		)
 		(stroke
@@ -3734,6 +3744,16 @@
 			(type default)
 		)
 		(uuid "1552a7a5-6901-4a66-bd3d-1f88c67875a8")
+	)
+	(wire
+		(pts
+			(xy 303.53 97.79) (xy 303.53 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1837b7f5-3d5d-4717-aebd-b4857245860d")
 	)
 	(wire
 		(pts
@@ -3794,6 +3814,16 @@
 			(type default)
 		)
 		(uuid "24cbf54f-dfa6-4fb4-9675-ed283e64cfbd")
+	)
+	(wire
+		(pts
+			(xy 303.53 85.09) (xy 303.53 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "255250c2-cbcb-4108-97c3-1dc9b16f161a")
 	)
 	(wire
 		(pts
@@ -3974,6 +4004,16 @@
 			(type default)
 		)
 		(uuid "49d0dc98-f9b6-4aee-8b4c-dab54e90c0ed")
+	)
+	(wire
+		(pts
+			(xy 347.98 85.09) (xy 347.98 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d636815-8db2-4737-a9dc-f3e0007902d1")
 	)
 	(wire
 		(pts
@@ -4317,6 +4357,16 @@
 	)
 	(wire
 		(pts
+			(xy 347.98 97.79) (xy 347.98 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9fdbefdc-46fb-4bd8-a4c6-fdc949444448")
+	)
+	(wire
+		(pts
 			(xy 127 69.85) (xy 130.81 69.85)
 		)
 		(stroke
@@ -4324,6 +4374,16 @@
 			(type default)
 		)
 		(uuid "a0d47b07-e2d8-441b-bebb-cd7597b6fabd")
+	)
+	(wire
+		(pts
+			(xy 393.7 85.09) (xy 393.7 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a31d3fc7-f478-46c7-9a84-5222da2fc489")
 	)
 	(polyline
 		(pts
@@ -4726,7 +4786,7 @@
 		(uuid "13eff54d-3998-455a-9d1a-fd229af458bb")
 	)
 	(label "C_SENSE_H"
-		(at 393.7 88.9 90)
+		(at 393.7 85.09 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4786,7 +4846,7 @@
 		(uuid "2222f4d0-5a2c-476f-b28f-9aff6282556d")
 	)
 	(label "B_SENSE_H"
-		(at 347.98 88.9 90)
+		(at 347.98 85.09 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4796,7 +4856,7 @@
 		(uuid "226a2a8e-9c61-4dcf-82e4-27a147c53bcb")
 	)
 	(label "A_SENSE_L"
-		(at 303.53 93.98 270)
+		(at 303.53 97.79 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4816,7 +4876,7 @@
 		(uuid "272cc917-f7b6-4966-a5aa-e1d3ffbfc9ed")
 	)
 	(label "B_SENSE_L"
-		(at 347.98 93.98 270)
+		(at 347.98 97.79 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5166,7 +5226,7 @@
 		(uuid "8dc98793-e958-4827-9a3e-0cbeb1511506")
 	)
 	(label "A_SENSE_H"
-		(at 303.53 88.9 90)
+		(at 303.53 85.09 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5216,7 +5276,7 @@
 		(uuid "9c667ac0-e828-431a-b13b-ad1acdd61562")
 	)
 	(label "C_SENSE_L"
-		(at 393.7 93.98 270)
+		(at 393.7 99.06 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5927,6 +5987,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 304.8 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 304.8 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C84376"
+			(at 304.8 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1032226f-9e94-485e-91a0-06987d5ca5d6")
 		)
@@ -6239,6 +6332,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Texas Instruments"
+			(at 265.43 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLV9064IDR"
+			(at 265.43 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C388176"
+			(at 265.43 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "7a28791b-e859-445e-88d3-fccecbe6e70d")
 		)
@@ -6379,7 +6505,7 @@
 		(dnp no)
 		(uuid "0e0dd386-dddc-46d4-826c-112d82410d0d")
 		(property "Reference" "R34"
-			(at 328.93 96.52 0)
+			(at 328.93 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6389,7 +6515,7 @@
 			)
 		)
 		(property "Value" "10R"
-			(at 328.93 101.6 0)
+			(at 328.93 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6421,6 +6547,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 328.93 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 328.93 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710RL"
+			(at 328.93 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96347"
 			(at 328.93 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -6877,6 +7036,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MANUFACTURER" "Vishay"
+			(at 171.45 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SIR182DP-T1-RE3"
+			(at 171.45 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C467943"
+			(at 171.45 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "8f06a84e-c641-4bd4-ae64-69230ba8aedb")
 		)
@@ -6925,7 +7117,7 @@
 		(dnp no)
 		(uuid "1c184edf-273f-4ac5-997b-f2f4ba5bd45c")
 		(property "Reference" "C47"
-			(at 349.885 90.805 0)
+			(at 352.298 90.424 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6935,7 +7127,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 349.885 93.345 0)
+			(at 352.298 92.964 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6967,6 +7159,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 347.98 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 347.98 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B103KBANNNC"
+			(at 347.98 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1710"
 			(at 347.98 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -7192,6 +7417,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MANUFACTURER" "Vishay"
+			(at 209.55 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SIR182DP-T1-RE3"
+			(at 209.55 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C467943"
+			(at 209.55 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "3e998539-8fe9-4456-944a-95a39ab3662c")
 		)
@@ -7284,6 +7542,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 209.55 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 209.55 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-072K49L"
+			(at 209.55 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C185290"
 			(at 209.55 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -7398,7 +7689,7 @@
 		(dnp no)
 		(uuid "2204e358-c3ee-4743-8e98-e3701ea26e16")
 		(property "Reference" "R1"
-			(at 284.48 81.28 0)
+			(at 284.48 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7408,7 +7699,7 @@
 			)
 		)
 		(property "Value" "10R"
-			(at 284.48 86.36 0)
+			(at 284.48 86.36 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7440,6 +7731,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 284.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 284.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710RL"
+			(at 284.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96347"
 			(at 284.48 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -7521,6 +7845,39 @@
 			)
 		)
 		(property "Description" "Quad rail-to-rail I/O op amp, 10 MHz"
+			(at 340.36 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Texas Instruments"
+			(at 340.36 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLV9064IDR"
+			(at 340.36 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C388176"
 			(at 340.36 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -7671,7 +8028,7 @@
 		(dnp no)
 		(uuid "2bc87fde-c468-465b-afce-1e4e27c26dd6")
 		(property "Reference" "C25"
-			(at 305.435 90.805 0)
+			(at 309.372 90.678 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7681,7 +8038,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 305.435 93.345 0)
+			(at 309.372 93.218 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7713,6 +8070,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 303.53 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 303.53 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B103KBANNNC"
+			(at 303.53 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1710"
 			(at 303.53 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -7958,6 +8348,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 81.28 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 81.28 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
+			(at 81.28 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2f6c5aec-c82a-466b-9fba-5c4e9e1b6dfc")
 		)
@@ -8029,6 +8452,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 218.44 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 218.44 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 218.44 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1711"
 			(at 218.44 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -8200,6 +8656,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 245.11 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-072K49L"
+			(at 245.11 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C185290"
+			(at 245.11 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "711055d3-ce5d-48ba-91ec-a61adae6ead0")
 		)
@@ -8271,6 +8760,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 121.92 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 121.92 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 121.92 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
 			(at 121.92 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -8596,6 +9118,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 254 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 254 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
+			(at 254 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7890c519-bbe0-457b-bd12-cccb74070aad")
 		)
@@ -8623,7 +9178,7 @@
 		(dnp no)
 		(uuid "3cab7855-082a-48ff-aebb-b7a465f189fc")
 		(property "Reference" "R2"
-			(at 284.48 96.52 0)
+			(at 284.48 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8633,7 +9188,7 @@
 			)
 		)
 		(property "Value" "10R"
-			(at 284.48 101.6 0)
+			(at 284.48 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8665,6 +9220,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 284.48 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 284.48 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710RL"
+			(at 284.48 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96347"
 			(at 284.48 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -8746,6 +9334,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 140.97 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 140.97 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 140.97 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C114531"
 			(at 140.97 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -8937,7 +9558,7 @@
 		(dnp no)
 		(uuid "4c5c4c80-305c-4b69-a1a1-60533875cc27")
 		(property "Reference" "R33"
-			(at 328.93 81.28 0)
+			(at 328.93 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8947,7 +9568,7 @@
 			)
 		)
 		(property "Value" "10R"
-			(at 328.93 86.36 0)
+			(at 328.93 86.36 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8979,6 +9600,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 328.93 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 328.93 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710RL"
+			(at 328.93 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96347"
 			(at 328.93 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9214,6 +9868,28 @@
 			)
 		)
 		(property "Description" "Shunt resistor with Kelvin connections, US symbol"
+			(at 135.89 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Stackpole"
+			(at 135.89 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CSSU2512FT1L00"
 			(at 135.89 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -9542,6 +10218,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 177.8 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 177.8 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1711"
+			(at 177.8 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "297f3d7d-8a52-4a5d-99d7-c7471453ad32")
 		)
@@ -9569,7 +10278,7 @@
 		(dnp no)
 		(uuid "5ea7ae61-45a0-4b6e-86bc-b82c83b12d9a")
 		(property "Reference" "C26"
-			(at 395.605 90.805 0)
+			(at 398.78 90.424 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9579,7 +10288,7 @@
 			)
 		)
 		(property "Value" "10nF"
-			(at 395.605 93.345 0)
+			(at 398.78 92.964 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9621,6 +10330,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 393.7 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B103KBANNNC"
+			(at 393.7 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1710"
+			(at 393.7 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "18171f15-5663-4828-a19b-21e4dc0f81c6")
 		)
@@ -9648,7 +10390,7 @@
 		(dnp no)
 		(uuid "6189aeb4-2e61-47ea-bdd0-4f6ada29dd46")
 		(property "Reference" "R3"
-			(at 373.38 81.28 0)
+			(at 373.38 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9658,7 +10400,7 @@
 			)
 		)
 		(property "Value" "10R"
-			(at 373.38 86.36 0)
+			(at 373.38 86.36 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9690,6 +10432,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 373.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 373.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710RL"
+			(at 373.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96347"
 			(at 373.38 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -9781,6 +10556,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 91.44 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 91.44 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1711"
+			(at 91.44 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "da36bcd0-42ec-4ac8-bbef-ac9997c1b905")
 		)
@@ -9852,6 +10660,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 123.19 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 123.19 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-072K49L"
+			(at 123.19 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C185290"
 			(at 123.19 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -10020,6 +10861,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 227.33 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 227.33 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C114531"
+			(at 227.33 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5ea388f4-54bd-49bf-a65a-62aa026b159e")
 		)
@@ -10101,6 +10975,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 327.66 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 327.66 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
+			(at 327.66 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "adcc888f-4756-4185-8fb3-979a7cfc1804")
 		)
@@ -10170,6 +11077,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 110.49 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 110.49 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B105KCHNNNE"
+			(at 110.49 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13832"
 			(at 110.49 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -10338,6 +11278,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 36.83 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-072K49L"
+			(at 36.83 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C185290"
+			(at 36.83 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8fb3cddc-da93-49e1-b0fd-1ac0f8ee4d6c")
 		)
@@ -10419,6 +11392,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 27.94 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 27.94 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C114531"
+			(at 27.94 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "27ef40c6-679b-46bd-89b8-cd626f38722b")
 		)
@@ -10490,6 +11496,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 35.56 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 35.56 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 35.56 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
 			(at 35.56 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -10648,6 +11687,39 @@
 			)
 		)
 		(property "Description" "Reinforced isolated amplifier, +/-50 mV input, gain 41, SOIC-8 DWV"
+			(at 154.94 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Texas Instruments"
+			(at 154.94 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AMC1302DWVR"
+			(at 154.94 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2863209"
 			(at 154.94 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -10891,6 +11963,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MANUFACTURER" "Vishay"
+			(at 209.55 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SIR182DP-T1-RE3"
+			(at 209.55 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C467943"
+			(at 209.55 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "4ee5289f-2cb4-4393-999f-f02bfe574751")
 		)
@@ -11127,6 +12232,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MANUFACTURER" "Vishay"
+			(at 133.35 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SIR182DP-T1-RE3"
+			(at 133.35 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C467943"
+			(at 133.35 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "f0d629d7-822c-4c2e-a35f-55565105e60b")
 		)
@@ -11229,6 +12367,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 167.64 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 167.64 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
+			(at 167.64 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "deb79e85-2423-4c9c-9669-aee554f708a9")
 		)
@@ -11256,7 +12427,7 @@
 		(dnp no)
 		(uuid "857afd03-ff0b-47c3-9bfc-1bc4fc056e54")
 		(property "Reference" "R5"
-			(at 373.38 96.52 0)
+			(at 373.38 96.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11266,7 +12437,7 @@
 			)
 		)
 		(property "Value" "10R"
-			(at 373.38 101.6 0)
+			(at 373.38 101.6 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11298,6 +12469,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 373.38 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 373.38 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710RL"
+			(at 373.38 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C96347"
 			(at 373.38 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -11379,6 +12583,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 218.44 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 218.44 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805JRNPO9BN391"
+			(at 218.44 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C519975"
 			(at 218.44 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -11548,6 +12785,28 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Texas Instruments"
+			(at 342.9 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LMR36501F3RPER"
+			(at 342.9 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "49fc6a5d-39cc-4d0f-9f86-37cf16d5f58f")
 		)
@@ -11650,6 +12909,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 158.75 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-072K49L"
+			(at 158.75 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C185290"
+			(at 158.75 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6804d993-db3f-42c9-ac43-0932fae773e0")
 		)
@@ -11721,6 +13013,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 200.66 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 200.66 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 200.66 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C114531"
 			(at 200.66 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -11812,6 +13137,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 114.3 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 114.3 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C114531"
+			(at 114.3 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "803ca361-42f0-4e56-ab19-79fe78186369")
 		)
@@ -11881,6 +13239,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 186.69 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 186.69 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B105KCHNNNE"
+			(at 186.69 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13832"
 			(at 186.69 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -12126,6 +13517,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 132.08 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805JRNPO9BN391"
+			(at 132.08 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C519975"
+			(at 132.08 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5bfa59c1-2630-4a1f-8507-1e5c366a94cb")
 		)
@@ -12284,6 +13708,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 307.34 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805KKX7R0BB104"
+			(at 307.34 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C106243"
+			(at 307.34 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "775c69bd-47ad-46d0-b5bd-65233381e66c")
 		)
@@ -12355,6 +13812,28 @@
 			)
 		)
 		(property "Description" "Shunt resistor with Kelvin connections, US symbol"
+			(at 212.09 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Stackpole"
+			(at 212.09 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CSSU2512FT1L00"
 			(at 212.09 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -12522,6 +14001,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 149.86 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 149.86 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805JRNPO9BN391"
+			(at 149.86 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C519975"
 			(at 149.86 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -13055,6 +14567,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MANUFACTURER" "Vishay"
+			(at 133.35 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SIR182DP-T1-RE3"
+			(at 133.35 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C467943"
+			(at 133.35 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "23766c68-5a43-46b5-88a8-492388094d79")
 		)
@@ -13311,6 +14856,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Texas Instruments"
+			(at 370.84 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLV9064IDR"
+			(at 370.84 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C388176"
+			(at 370.84 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "4"
 			(uuid "369271de-b790-41dc-b07f-988b1774e94b")
 		)
@@ -13418,6 +14996,39 @@
 			)
 		)
 		(property "Description" "Reinforced isolated amplifier, +/-50 mV input, gain 41, SOIC-8 DWV"
+			(at 68.58 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Texas Instruments"
+			(at 68.58 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AMC1302DWVR"
+			(at 68.58 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2863209"
 			(at 68.58 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -13604,6 +15215,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 132.08 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 132.08 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1711"
+			(at 132.08 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f8f7a65b-00b3-4ab5-8242-44b278e4cc0e")
 		)
@@ -13752,6 +15396,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 208.28 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 208.28 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B105KBFNNNE"
+			(at 208.28 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
 			(at 208.28 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -13920,6 +15597,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Texas Instruments"
+			(at 92.71 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLV9064IDR"
+			(at 92.71 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C388176"
+			(at 92.71 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "777d6baf-1a71-467c-b58c-3ccd26e6ee16")
 		)
@@ -14027,6 +15737,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 236.22 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 236.22 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805JRNPO9BN391"
+			(at 236.22 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C519975"
 			(at 236.22 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -14426,6 +16169,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 63.5 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805JRNPO9BN391"
+			(at 63.5 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C519975"
+			(at 63.5 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4033a8b4-e461-438d-9613-335ce7dc0b23")
 		)
@@ -14497,6 +16273,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 312.42 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 312.42 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 312.42 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1711"
 			(at 312.42 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -14588,6 +16397,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 264.16 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 264.16 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1711"
+			(at 264.16 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a519bff0-eaf6-48f5-9c68-8722c5718019")
 		)
@@ -14659,6 +16501,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 317.5 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "UNI-ROYAL"
+			(at 317.5 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0805W8F1582T5E"
+			(at 317.5 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17468"
 			(at 317.5 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -14827,6 +16702,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 297.18 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 297.18 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C84376"
+			(at 297.18 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "65d7479c-a0cf-40fc-a1c7-8c5a9acdb6a7")
 		)
@@ -14898,6 +16806,28 @@
 			)
 		)
 		(property "Description" "Shunt resistor with Kelvin connections, US symbol"
+			(at 173.99 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Stackpole"
+			(at 173.99 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CSSU2512FT1L00"
 			(at 173.99 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -15072,6 +17002,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 381 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 381 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1711"
+			(at 381 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3b1b5971-fc27-48b4-a5f6-8ad9f14abdbb")
 		)
@@ -15143,6 +17106,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 45.72 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 45.72 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 45.72 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1711"
 			(at 45.72 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -15368,6 +17364,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MANUFACTURER" "Vishay"
+			(at 171.45 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "SIR182DP-T1-RE3"
+			(at 171.45 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C467943"
+			(at 171.45 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "d8c0d566-45a6-48de-87c4-1a5f98dd8ea3")
 		)
@@ -15470,6 +17499,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 45.72 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0805JRNPO9BN391"
+			(at 45.72 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C519975"
+			(at 45.72 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "64c67e81-a61c-43f8-8791-f36f8e76fbdf")
 		)
@@ -15541,6 +17603,39 @@
 			)
 		)
 		(property "Description" "Reinforced isolated amplifier, +/-50 mV input, gain 41, SOIC-8 DWV"
+			(at 241.3 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Texas Instruments"
+			(at 241.3 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AMC1302DWVR"
+			(at 241.3 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2863209"
 			(at 241.3 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -15640,6 +17735,39 @@
 			)
 		)
 		(property "Description" "Quad rail-to-rail I/O op amp, 10 MHz"
+			(at 179.07 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Texas Instruments"
+			(at 179.07 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TLV9064IDR"
+			(at 179.07 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C388176"
 			(at 179.07 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -15757,6 +17885,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 294.64 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "HRE"
+			(at 294.64 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CIA0805X7R225K101MT"
+			(at 294.64 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C51295056"
 			(at 294.64 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -15925,6 +18086,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 381 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21A226MAYNNNE"
+			(at 381 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C602037"
+			(at 381 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5cc5bdd3-5f65-4278-b5dc-08921a1ed300")
 		)
@@ -15996,6 +18190,39 @@
 			)
 		)
 		(property "Description" "Resistor, US symbol"
+			(at 72.39 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 72.39 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-072K49L"
+			(at 72.39 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C185290"
 			(at 72.39 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -16395,6 +18622,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 358.14 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL21B104KBCNNNC"
+			(at 358.14 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1711"
+			(at 358.14 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "eb05ca85-0a4c-44c7-9dbd-712694be5823")
 		)
@@ -16553,6 +18813,39 @@
 				)
 			)
 		)
+		(property "MANUFACTURER" "YAGEO"
+			(at 54.61 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 54.61 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C114531"
+			(at 54.61 214.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a5ad02af-3e58-4a7a-a761-bed5a6c2375c")
 		)
@@ -16622,6 +18915,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 148.59 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Samsung Electro-Mechanics"
+			(at 148.59 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL31B105KCHNNNE"
+			(at 148.59 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13832"
 			(at 148.59 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -16703,6 +19029,39 @@
 			)
 		)
 		(property "Description" "capacitor, small US symbol"
+			(at 368.3 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "Vishay"
+			(at 368.3 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "IFSC1515AHER150M01"
+			(at 368.3 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C844950"
 			(at 368.3 132.08 0)
 			(hide yes)
 			(show_name no)

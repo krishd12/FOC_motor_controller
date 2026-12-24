@@ -147,4 +147,15 @@
 		(uuid "3d7390eb-650f-40c2-98cc-6c5e179df7cf")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libraries/3d/XP_Power_ITP0348S3V3.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

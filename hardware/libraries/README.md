@@ -6,7 +6,7 @@ Every part that isn't in KiCad's standard libraries lives here, so the project o
 |---|---|
 | `FOC_controller.kicad_sym` | Project symbols (nickname `FOC_controller`) |
 | `FOC_controller.pretty/` | Project footprints (nickname `FOC_controller`) |
-| `3d/` | Vendor STEP models. The footprints don't link to them yet |
+| `3d/` | Vendor STEP models (not linked by the footprints), plus `XP_Power_ITP0348S3V3.step`, which was drawn from the XP Power datasheet and is linked |
 
 Both libraries are registered in the project's `sym-lib-table` and `fp-lib-table` under `${KIPRJMOD}`.
 
