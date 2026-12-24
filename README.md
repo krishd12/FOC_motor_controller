@@ -85,7 +85,7 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 - [x] Component placement and routing of the HV and LV domains
 - [x] DRC: 0 errors, 0 unconnected nets, 0 schematic parity issues (8 silkscreen and library warnings)
 - [x] Part numbers assigned to every component
-- [ ] ERC: 5 "power pin not driven" errors left to review
+- [x] ERC: 0 errors (11 symbol-library, grid and net-name warnings)
 - [ ] Choose the via-in-pad process with the fab, then order boards
 - [ ] Assembly and bring-up
 - [ ] Bus-voltage sensing (planned for the next revision)
@@ -97,7 +97,7 @@ Open `hardware/FOC_controller.kicad_pro` in **KiCad 10** to view the schematic a
 ## Roadmap/Next Steps
 
 1. ~~Finish the PCB layout and pass DRC~~ (done)
-2. Close the remaining ERC errors, choose the via-in-pad process and generate the final fabrication files
+2. Choose the via-in-pad process and generate the final fabrication files
 3. Order boards, assemble, bring up power and logic
 4. Firmware: drivers for the peripherals → open-loop spin → closed current loop (Id/Iq) → velocity, position and impedance control
 5. CAN protocol for multiple daisy-chained nodes
