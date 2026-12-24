@@ -92,8 +92,6 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 
 Open `hardware/FOC_controller.kicad_pro` in **KiCad 10** to view the schematic and layout. Every non-standard part is in the project's own libraries ([`hardware/libraries/`](hardware/libraries/)), so no extra library setup is needed. The STM32CubeMX configuration is `firmware/FOC_Driver/FOC_Driver.ioc`.
 
-The schematic design review is in [`docs/design-review.md`](docs/design-review.md). It covers an earlier revision, so some parts it mentions have since changed.
-
 ---
 
 ## Bill of materials
