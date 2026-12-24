@@ -4,7 +4,7 @@ Hardware, firmware, test logs and data files for a custom field-oriented control
 
 The goal is a compact, galvanically isolated motor controller that can be **daisy-chained** with other units over CAN and shared power. A PC GUI will show the Id/Iq currents and run position and impedance control across several drivers.
 
-> **Status (December 2026):** The V1.0 schematic and 4-layer PCB layout are complete. DRC reports 0 errors, 0 unconnected nets and full schematic parity. The board has not been ordered or tested yet.
+> **Status (December 2026):** The V1.0 schematic and 6-layer PCB layout are complete. DRC reports 0 errors, 0 unconnected nets and full schematic parity. The board has not been ordered or tested yet.
 
 <p align="center">
   <img src="docs/images/board-top.png" alt="Render of the top side of the PCB" width="49%">
@@ -17,7 +17,7 @@ The goal is a compact, galvanically isolated motor controller that can be **dais
 
 | Area | In scope |
 |---|---|
-| **Hardware** | 4-layer controller PCB: 36 V input, 3-phase MOSFET inverter, isolated current sensing, on-board absolute magnetic encoder, CAN bus, isolated logic domain |
+| **Hardware** | 6-layer controller PCB: 36 V input, 3-phase MOSFET inverter, isolated current sensing, on-board absolute magnetic encoder, CAN bus, isolated logic domain |
 | **Firmware** | STM32F405 FOC firmware: current loop (Id/Iq), velocity, position and impedance control, CAN protocol for multiple nodes |
 | **GUI** | Desktop tool to plot Id/Iq currents and send position or impedance commands to several daisy-chained drivers |
 | **Test** | Bring-up logs, current and thermal measurements, control-loop tuning data |
@@ -74,10 +74,22 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 | | |
 |---|---|
 | **Size** | 69.1 × 66.5 mm including the mounting tabs, 1.6 mm thick |
-| **Layers** | 4, designed for 2 oz outer and 1 oz inner copper |
+| **Layers** | 6, designed for 2 oz outer and 1 oz inner copper |
+| **Vias** | 0.3 mm holes, to be ordered epoxy filled and capped because many sit in power pads |
 | **Mounting** | 3× M2.5 holes, 120° apart, 33 mm from the board centre |
 | **Input** | Regulated 36 V supply, 10 A fuse |
 | **Phase current** | About 8 A rms continuous (calculated, set by the bulk capacitor's ripple rating; not measured yet) |
+
+### Layer stack
+
+| Layer | HV domain | LV domain |
+|---|---|---|
+| F.Cu | Parts, power polygons | Parts, signals |
+| In1 | GNDPWR plane | GND plane |
+| In2 | +36 V plane | +3.3 V plane |
+| In3 | +36 V plane | Signals with GND fill |
+| In4 | GNDPWR plane | GND plane |
+| B.Cu | MOSFETs, gate driver, phase polygons | Parts, signals |
 
 ### Progress
 
@@ -86,7 +98,9 @@ The only parts that cross the barrier are the digital isolators, an optocoupler,
 - [x] DRC: 0 errors, 0 unconnected nets, 0 schematic parity issues (8 silkscreen and library warnings)
 - [x] Part numbers assigned to every component
 - [x] ERC: 0 errors (11 symbol-library, grid and net-name warnings)
-- [ ] Choose the via-in-pad process with the fab, then order boards
+- [x] Move to 6 layers, which includes filled and capped vias at the fab
+- [x] Fabrication files: [Gerbers and BOM](hardware/production/6-layer/)
+- [ ] Order boards
 - [ ] Assembly and bring-up
 - [ ] Bus-voltage sensing (planned for the next revision)
 
@@ -97,7 +111,7 @@ Open `hardware/FOC_controller.kicad_pro` in **KiCad 10** to view the schematic a
 ## Roadmap/Next Steps
 
 1. ~~Finish the PCB layout and pass DRC~~ (done)
-2. Choose the via-in-pad process and generate the final fabrication files
+2. ~~Choose the via-in-pad process and generate the fabrication files~~ (done)
 3. Order boards, assemble, bring up power and logic
 4. Firmware: drivers for the peripherals → open-loop spin → closed current loop (Id/Iq) → velocity, position and impedance control
 5. CAN protocol for multiple daisy-chained nodes
